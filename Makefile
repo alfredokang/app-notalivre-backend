@@ -1,4 +1,4 @@
-.PHONY: help setup dev run build test check fmt migrate docker-up docker-full docker-down db-shell image publish docker-login
+.PHONY: help setup dev run build test check fmt migrate migrations-sql docker-up docker-full docker-down db-shell image publish docker-login
 
 help: ## Lista os alvos disponíveis
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -36,6 +36,9 @@ fmt: ## Formata o código
 
 migrate: ## Aplica as migrations pendentes
 	go run . migrate
+
+migrations-sql: ## Gera docs/migrations.sql (as migrations num arquivo só, para aplicar à mão)
+	./scripts/migrations-sql.sh
 
 docker-up: ## Sobe só o Postgres
 	docker compose up -d postgres

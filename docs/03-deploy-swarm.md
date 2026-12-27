@@ -102,6 +102,20 @@ Espere o serviço `postgres_notalivre_postgres` ficar `running` (healthy).
 O `migrate` cria as tabelas e termina (fica `complete`). A API e o worker sobem em seguida.
 Se a API subir antes do migrate terminar e cair, o Swarm a reinicia sozinho.
 
+**Para criar as tabelas à mão** (DataGrip, psql) antes do primeiro deploy, rode o
+[docs/migrations.sql](sql/migrations.sql) conectado **como o usuário `notalivre`**, no banco
+`notalivre`. Conectado como superusuário, as tabelas ficariam com outro dono e a API não
+conseguiria usá-las. O arquivo registra cada migration em `schema_migrations`, então o
+`migrate` da stack encontra tudo aplicado e não refaz nada. Para conferir:
+
+```sql
+SELECT count(*) FROM schema_migrations;  -- uma linha por arquivo de migration
+SELECT tablename, tableowner FROM pg_tables WHERE schemaname = 'public' ORDER BY 1;
+```
+
+Nas atualizações, deixe o `migrate` da stack aplicar o que for novo: o arquivo é para banco
+vazio.
+
 Confira:
 
 ```bash

@@ -28,7 +28,9 @@ Copie a estrutura de `internal/modules/issuer/`, que é a referência canônica.
 4. `adapter/http/`: request, response, mapper, handler fino e routes.
 5. `wire.go`.
 6. Registre a migration em `cmd/api/migrate.go`, a tabela em `tableOwners`
-   (`internal/sql_boundary_test.go`) e o módulo em `shared/server/server.go`.
+   (`internal/sql_boundary_test.go`) e o módulo em `shared/server/server.go`. Rode
+   `make migrations-sql`: o `docs/migrations.sql` (as migrations à mão) tem de acompanhar, e
+   o `cmd/api/migrate_sql_test.go` quebra o build se ficar para trás.
 7. Documente a tabela em [docs/02-mapa-do-banco.md](docs/02-mapa-do-banco.md).
 8. **Documente as rotas em `shared/openapi/openapi.yaml`.** O
    `shared/server/openapi_contract_test.go` quebra o build se uma rota registrada não
@@ -43,6 +45,7 @@ Copie a estrutura de `internal/modules/issuer/`, que é a referência canônica.
 | [docs/01-referencias.md](docs/01-referencias.md) | Os projetos e as normas usados como base, e o que se pode reaproveitar de cada um |
 | [docs/02-mapa-do-banco.md](docs/02-mapa-do-banco.md) | Cada tabela, de que módulo é e o que guarda |
 | [docs/03-deploy-swarm.md](docs/03-deploy-swarm.md) | As stacks do Portainer (banco, emissor, backup), atualização, rollback e restauração |
+| [docs/migrations.sql](docs/sql/migrations.sql) | Todas as migrations num arquivo só, para criar as tabelas à mão (gerado por `make migrations-sql`) |
 
 ## Comandos
 
