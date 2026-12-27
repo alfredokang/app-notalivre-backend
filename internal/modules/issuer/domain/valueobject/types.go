@@ -4,8 +4,8 @@ package valueobject
 import (
 	"strings"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain"
-	"github.com/alfredokang/kang-fiscal/pkg/document"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain"
+	"github.com/alfredokang/app-notalivre-backend/pkg/document"
 	"github.com/google/uuid"
 )
 

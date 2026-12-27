@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/accesskey"
+	"github.com/alfredokang/app-notalivre-backend/pkg/accesskey"
 )
 
 var issued = time.Date(2026, time.November, 8, 10, 0, 0, 0, time.UTC)

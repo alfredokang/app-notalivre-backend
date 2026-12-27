@@ -9,11 +9,11 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/domain/entity"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
 )
 
 // Handler atende a rota da numeração.

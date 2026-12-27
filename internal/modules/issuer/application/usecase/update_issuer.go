@@ -3,11 +3,11 @@ package usecase
 import (
 	"context"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/dto"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/mapper"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/factory"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/mapper"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/factory"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/valueobject"
 )
 
 // Update substitui os dados corrigíveis do emitente.

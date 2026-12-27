@@ -10,7 +10,7 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib" // driver PostgreSQL
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
 )
 
 var (
@@ -81,7 +81,7 @@ func RequireSupportedVersion(db *sql.DB) error {
 // CheckVersion confere o server_version_num (180001 = 18.1).
 func CheckVersion(versionNum int) error {
 	if major := versionNum / 10000; major != SupportedMajor {
-		return fmt.Errorf("o Kang Fiscal só funciona com Postgres %d, e este banco é o Postgres %d", SupportedMajor, major)
+		return fmt.Errorf("o NotaLivre só funciona com Postgres %d, e este banco é o Postgres %d", SupportedMajor, major)
 	}
 	return nil
 }

@@ -6,9 +6,9 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	adapterhttp "github.com/alfredokang/kang-fiscal/internal/modules/credential/adapter/http"
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/infrastructure/persistence/postgres"
+	adapterhttp "github.com/alfredokang/app-notalivre-backend/internal/modules/credential/adapter/http"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/infrastructure/persistence/postgres"
 )
 
 // Module expõe o serviço (o middleware de autenticação resolve tokens por ele) e as rotas.

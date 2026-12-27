@@ -1,4 +1,4 @@
-# Constituição — Kang Fiscal
+# Constituição — NotaLivre
 
 > Este documento é **lei**. Nenhum código entra neste repositório violando o que está aqui.
 > Quando uma regra precisar mudar, muda-se **primeiro** este documento, com a justificativa,
@@ -12,7 +12,7 @@
 
 ## Artigo 0 — Por que uma constituição
 
-O Kang Fiscal é um **monolito modular**: o custo operacional de um binário só, com a
+O NotaLivre é um **monolito modular**: o custo operacional de um binário só, com a
 disciplina de fronteiras de microsserviços. Essa promessa só se sustenta enquanto as
 fronteiras forem respeitadas **sem exceção**.
 
@@ -93,7 +93,7 @@ importar `pkg/`, porque `pkg/` é tão puro quanto ele.
 
 ### 3.2 O `pkg/` é a biblioteca, os módulos são o produto
 
-`pkg/` é a parte do Kang Fiscal que outro desenvolvedor Go importa sem subir a API:
+`pkg/` é a parte do NotaLivre que outro desenvolvedor Go importa sem subir a API:
 layout da NF-e, chave de acesso, documentos, decimal, assinatura, cliente da SEFAZ, DANFE.
 
 - `pkg/` **nunca** importa `internal/` nem `shared/`. Ele não sabe o que é tenant, banco,
@@ -204,7 +204,7 @@ página; listas de notas usam cursor quando passarem de milhares.
 
 ## Artigo 8 — Tenant
 
-O Kang Fiscal serve **vários emitentes** num mesmo deploy (o ERP que emite para os
+O NotaLivre serve **vários emitentes** num mesmo deploy (o ERP que emite para os
 clientes dele, o contador com a carteira inteira). Toda tabela de negócio tem
 `tenant_id`, e o tenant **vem da credencial da requisição, nunca do corpo** — cliente que
 escolhe o próprio tenant emite nota no CNPJ do vizinho.

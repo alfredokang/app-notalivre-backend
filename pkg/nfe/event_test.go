@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 var party = nfe.EventParty{OrgCode: 35, TpAmb: 2, CNPJ: nfetest.CNPJ,
@@ -59,7 +59,7 @@ func TestEventoRecusa(t *testing.T) {
 func TestCancelamentoPorSubstituicaoPassaNoXSD(t *testing.T) {
 	p := party
 	p.Key = "35261111222333000181650010000000071000000077"
-	ev, err := nfe.NewSubstitution(p, "135260000000001", "Venda coberta por NFC-e emitida em contingencia", "35261111222333000181650010000000089123456781", "kang-fiscal")
+	ev, err := nfe.NewSubstitution(p, "135260000000001", "Venda coberta por NFC-e emitida em contingencia", "35261111222333000181650010000000089123456781", "notalivre")
 	if err != nil {
 		t.Fatal(err)
 	}

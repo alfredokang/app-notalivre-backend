@@ -10,17 +10,17 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/service"
-	"github.com/alfredokang/kang-fiscal/pkg/accesskey"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
-	"github.com/alfredokang/kang-fiscal/pkg/tax"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/service"
+	"github.com/alfredokang/app-notalivre-backend/pkg/accesskey"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/tax"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // Deps são as portas da emissão.

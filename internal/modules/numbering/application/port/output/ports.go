@@ -5,7 +5,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/domain/entity"
 )
 
 // SeriesRepository reserva números sob lock.

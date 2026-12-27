@@ -6,7 +6,7 @@
 set -euo pipefail
 
 PORT="${INTEGRATION_PG_PORT:-55433}"
-NAME="kangfiscal-integration-$$"
+NAME="notalivre-integration-$$"
 # A mesma versão suportada (Constituição, Art. 4.6).
 IMAGE="${INTEGRATION_PG_IMAGE:-postgres:18-alpine}"
 
@@ -19,12 +19,12 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 docker run -d --rm --name "$NAME" \
-  -e POSTGRES_USER=integration -e POSTGRES_PASSWORD=integration -e POSTGRES_DB=kangfiscal_integration \
+  -e POSTGRES_USER=integration -e POSTGRES_PASSWORD=integration -e POSTGRES_DB=notalivre_integration \
   -p "127.0.0.1:${PORT}:5432" --tmpfs /var/lib/postgresql "$IMAGE" >/dev/null
 
 for _ in $(seq 1 60); do
   # pg_isready responde "aceitando" ainda durante o initdb; a consulta só passa no banco final.
-  if docker exec "$NAME" psql -U integration -d kangfiscal_integration -Atc "select 1" >/dev/null 2>&1; then
+  if docker exec "$NAME" psql -U integration -d notalivre_integration -Atc "select 1" >/dev/null 2>&1; then
     break
   fi
   sleep 1
@@ -34,7 +34,7 @@ done
 # desviar as migrations para o banco de desenvolvimento.
 if ! saida=$(env -i PATH="$PATH" HOME="$HOME" \
   GOPATH="$(go env GOPATH)" GOCACHE="$(go env GOCACHE)" GOMODCACHE="$(go env GOMODCACHE)" GOTOOLCHAIN="$(go env GOTOOLCHAIN)" \
-  POSTGRES_USER=integration POSTGRES_PASSWORD=integration POSTGRES_DB=kangfiscal_integration \
+  POSTGRES_USER=integration POSTGRES_PASSWORD=integration POSTGRES_DB=notalivre_integration \
   POSTGRES_HOST=127.0.0.1 POSTGRES_PORT="$PORT" POSTGRES_SSL_MODE=disable \
   go run . migrate 2>&1); then
   echo "$saida" >&2
@@ -42,5 +42,5 @@ if ! saida=$(env -i PATH="$PATH" HOME="$HOME" \
 fi
 
 INTEGRATION_DB=1 \
-INTEGRATION_DSN="postgresql://integration:integration@127.0.0.1:${PORT}/kangfiscal_integration?sslmode=disable&TimeZone=UTC" \
+INTEGRATION_DSN="postgresql://integration:integration@127.0.0.1:${PORT}/notalivre_integration?sslmode=disable&TimeZone=UTC" \
   go test ${TEST_TARGET:-./... -race} -count=1 "$@"

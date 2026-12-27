@@ -4,8 +4,8 @@ package mapper
 import (
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/dto"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/entity"
 )
 
 // ToDTO converte o agregado no instante dado (os dias que faltam dependem do relógio).

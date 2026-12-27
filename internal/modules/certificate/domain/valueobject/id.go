@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
 )
 
 // CertificateID é o UUID v7 do registro do certificado.

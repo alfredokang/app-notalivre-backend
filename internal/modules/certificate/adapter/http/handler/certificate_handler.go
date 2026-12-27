@@ -9,14 +9,14 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/adapter/http/request"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/adapter/http/response"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/dto"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/port/input"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/adapter/http/request"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/adapter/http/response"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/port/input"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
 )
 
 // CertificateHandler atende as rotas do certificado.

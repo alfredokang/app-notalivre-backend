@@ -9,8 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
 )
 
 var (
@@ -24,15 +24,15 @@ var (
 // responde "107 — Serviço em Operação", o certificado, a cadeia ICP-Brasil e o endereço
 // estão certos, e a emissão vai funcionar.
 //
-// A senha vem de KANG_PFX_PASSWORD, e não de uma flag: flag fica no histórico do shell e
+// A senha vem de NOTALIVRE_PFX_PASSWORD, e não de uma flag: flag fica no histórico do shell e
 // aparece no `ps` de quem estiver na mesma máquina.
 var SefazStatus = &cobra.Command{
 	Use:   "sefaz-status",
-	Short: "Testa certificado A1 e conexão com a SEFAZ (KANG_PFX_PASSWORD=... kang-fiscal sefaz-status --pfx a1.pfx --uf SP)",
+	Short: "Testa certificado A1 e conexão com a SEFAZ (NOTALIVRE_PFX_PASSWORD=... notalivre sefaz-status --pfx a1.pfx --uf SP)",
 	Run: func(_ *cobra.Command, _ []string) {
 		data, err := os.ReadFile(statusPFX)
 		fatal(err)
-		cert, err := certificate.Load(data, os.Getenv("KANG_PFX_PASSWORD"))
+		cert, err := certificate.Load(data, os.Getenv("NOTALIVRE_PFX_PASSWORD"))
 		fatal(err)
 		fmt.Printf("Certificado: %s (CNPJ %s), emitido por %s, válido até %s\n",
 			cert.HolderName(), cert.CNPJ(), cert.IssuerName(), cert.NotAfter().Format("02/01/2006"))

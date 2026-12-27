@@ -6,10 +6,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	adapterhttp "github.com/alfredokang/kang-fiscal/internal/modules/numbering/adapter/http"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/infrastructure/persistence/postgres"
+	adapterhttp "github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/adapter/http"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/infrastructure/persistence/postgres"
 )
 
 // Module expõe o serviço (a emissão reserva por porta) e a rota de ajuste.

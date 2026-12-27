@@ -1,4 +1,4 @@
-# Contribuindo com o Kang Fiscal
+# Contribuindo com o NotaLivre
 
 Obrigado por querer ajudar. Nota fiscal mexe com o dinheiro e com a obrigação legal de
 quem emite, então o padrão aqui é alto — mas o caminho é simples.

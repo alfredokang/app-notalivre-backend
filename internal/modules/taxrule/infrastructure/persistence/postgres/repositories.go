@@ -10,11 +10,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/tax"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/tax"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // ProfileRepository é a implementação Postgres dos perfis.

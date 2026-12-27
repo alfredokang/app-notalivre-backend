@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 func TestInutilizacaoPassaNoXSD(t *testing.T) {

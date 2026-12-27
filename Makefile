@@ -18,7 +18,7 @@ worker: ## Roda o worker local (noutro terminal, junto com a API)
 	go run . worker
 
 build: ## Compila o binário
-	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o kang-fiscal .
+	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o notalivre .
 
 test: ## Só os testes sem banco — rápido
 	go test ./... -race
@@ -47,18 +47,18 @@ docker-down: ## Derruba os contêineres
 	docker compose --profile full down
 
 db-shell: ## Abre o psql no banco
-	docker compose exec postgres psql -U kangfiscal -d kangfiscal
+	docker compose exec postgres psql -U notalivre -d notalivre
 
 # ─── Imagem (Docker Hub) ─────────────────────────────────────────────────────
 
 DOCKER_USER ?= alfredokang
-IMAGE       := $(DOCKER_USER)/kang-fiscal
+IMAGE       := $(DOCKER_USER)/notalivre
 SHA         := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 VERSION     ?= $(SHA)
 PLATFORMS   ?= linux/amd64,linux/arm64
 # O driver padrão do Docker Desktop não monta várias plataformas de uma vez; este builder
 # (driver docker-container) monta. É criado na primeira publicação e reaproveitado.
-BUILDER     ?= kangfiscal
+BUILDER     ?= notalivre
 
 docker-login: ## Login no Docker Hub (use um access token, não a senha)
 	docker login -u $(DOCKER_USER)

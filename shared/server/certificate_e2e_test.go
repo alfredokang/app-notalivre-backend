@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate"
-	certcmd "github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/command"
-	certout "github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/port/output"
-	pkgcert "github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/secretbox"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate"
+	certcmd "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/command"
+	certout "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/port/output"
+	pkgcert "github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/secretbox"
 )
 
 const testKey = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=" // 32 bytes, só para teste

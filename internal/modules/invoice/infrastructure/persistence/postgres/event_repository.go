@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"errors"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
 )
 
 const eventColumns = `id, tenant_id, invoice_id, access_key, type, seq, status, cstat, motive, protocol,

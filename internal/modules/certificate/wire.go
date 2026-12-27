@@ -6,11 +6,11 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	adapterhttp "github.com/alfredokang/kang-fiscal/internal/modules/certificate/adapter/http"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/adapter/http/handler"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/infrastructure/persistence/postgres"
+	adapterhttp "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/adapter/http"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/adapter/http/handler"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/infrastructure/persistence/postgres"
 )
 
 // Module expõe o que o composition root precisa. CertificateService é público porque a

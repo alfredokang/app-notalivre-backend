@@ -1,11 +1,11 @@
 version: "3.8"
 
-# ⚠️ Criar no Portainer com o nome de stack: postgres_kangfiscal
-#    Hostname dentro do Swarm: postgres_kangfiscal_postgres (é o POSTGRES_HOST da API)
+# ⚠️ Criar no Portainer com o nome de stack: postgres_notalivre
+#    Hostname dentro do Swarm: postgres_notalivre_postgres (é o POSTGRES_HOST da API)
 #    Passo a passo: docs/03-deploy-swarm.md
 #
 # Antes do primeiro deploy, no nó manager:
-#    docker volume create kangfiscal_postgres_data
+#    docker volume create notalivre_postgres_data
 # Volume externo: uma stack removida por engano não pode levar as notas junto — a lei
 # manda guardar o XML por 5 anos.
 #
@@ -17,8 +17,8 @@ services:
     # Só Postgres 18: a API recusa outra versão ao conectar.
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: kangfiscal
-      POSTGRES_USER: kangfiscal
+      POSTGRES_DB: notalivre
+      POSTGRES_USER: notalivre
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       # UTC: o prazo de cancelamento conta horas a partir da emissão.
       TZ: UTC
@@ -40,7 +40,7 @@ services:
 
     # Postgres 18 grava em /var/lib/postgresql/18/docker: o volume vai no diretório pai.
     volumes:
-      - kangfiscal_postgres_data:/var/lib/postgresql
+      - notalivre_postgres_data:/var/lib/postgresql
 
     # Acesso pelo DataGrip/DBeaver via túnel SSH. Modo host: a porta abre só no nó do banco,
     # e é o firewall de FORA do servidor (o Cloud Firewall da Hetzner) que a mantém fechada
@@ -55,7 +55,7 @@ services:
       - network_public
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kangfiscal -d kangfiscal"]
+      test: ["CMD-SHELL", "pg_isready -U notalivre -d notalivre"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -87,9 +87,9 @@ services:
         max-file: "5"
 
 volumes:
-  kangfiscal_postgres_data:
+  notalivre_postgres_data:
     external: true
-    name: kangfiscal_postgres_data
+    name: notalivre_postgres_data
 
 networks:
   network_public:

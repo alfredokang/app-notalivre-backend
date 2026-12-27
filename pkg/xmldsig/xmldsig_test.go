@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 // Documentos assinados por terceiros e aceitos pela SEFAZ (testdata/README.md). Conferir a

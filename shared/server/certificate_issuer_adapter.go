@@ -4,11 +4,11 @@ import (
 	"context"
 	"errors"
 
-	certout "github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/port/output"
-	certdomain "github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
-	issuerquery "github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/query"
-	issuerusecase "github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/usecase"
-	issuerdomain "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain"
+	certout "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/port/output"
+	certdomain "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
+	issuerquery "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/query"
+	issuerusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/usecase"
+	issuerdomain "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain"
 )
 
 // certificateIssuerAdapter implementa a porta IssuerReader do módulo certificate sobre o

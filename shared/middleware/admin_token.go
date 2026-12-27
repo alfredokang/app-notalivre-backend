@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
 )
 
 // DefaultTenant é o tenant da instalação de um emitente só, enquanto as credenciais por
-// tenant não existem. Quem roda o Kang Fiscal para a própria empresa nunca precisa saber
+// tenant não existem. Quem roda o NotaLivre para a própria empresa nunca precisa saber
 // que tenant existe.
 const DefaultTenant = "default"
 

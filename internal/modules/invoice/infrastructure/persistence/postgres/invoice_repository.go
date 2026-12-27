@@ -8,10 +8,10 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 const columns = `id, tenant_id, issuer_ref, idempotency_key, request_hash, model, series, number,

@@ -6,11 +6,11 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	adapterhttp "github.com/alfredokang/kang-fiscal/internal/modules/nfse/adapter/http"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/infrastructure/gateway"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/infrastructure/persistence/postgres"
+	adapterhttp "github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/adapter/http"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/infrastructure/gateway"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/infrastructure/persistence/postgres"
 )
 
 // Module expõe o serviço e as rotas.

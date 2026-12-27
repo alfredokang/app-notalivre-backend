@@ -9,16 +9,16 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/adapter/http/request"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/adapter/http/response"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/tax"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/adapter/http/request"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/adapter/http/response"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/tax"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // TaxRuleHandler atende as rotas do motor tributário.

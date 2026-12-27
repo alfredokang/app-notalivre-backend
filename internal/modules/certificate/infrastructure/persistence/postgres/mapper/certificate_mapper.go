@@ -2,9 +2,9 @@
 package mapper
 
 import (
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/entity"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/valueobject"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/infrastructure/persistence/postgres/model"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/entity"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/infrastructure/persistence/postgres/model"
 )
 
 // ToModel converte o agregado.

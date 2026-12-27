@@ -4,9 +4,9 @@ package entity
 import (
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/valueobject"
-	"github.com/alfredokang/kang-fiscal/pkg/document"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/pkg/document"
 )
 
 // Address é o endereço do CNPJ — que em muita empresa não é de onde a mercadoria sai.

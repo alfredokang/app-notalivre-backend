@@ -7,8 +7,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
 )
 
 func authorizedInvoice(t *testing.T, h http.Handler, idem string) string {

@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 func d(s string) decimal.Fixed { v, _ := decimal.ParseAuto(s); return v }
@@ -58,7 +58,7 @@ func base(t *testing.T) *nfse.DPS {
 	ind := 0
 	return &nfse.DPS{InfDPS: nfse.InfDPS{
 		ID: id, TpAmb: 2, DhEmi: nfse.Timestamp(time.Date(2026, 11, 8, 10, 0, 0, 0, time.FixedZone("-03", -3*3600))),
-		VerAplic: "kang-fiscal", Serie: "1", NDPS: "42", DCompet: "2026-11-08", TpEmit: 1, FinNFSe: 0, CLocEmi: "3550308",
+		VerAplic: "notalivre", Serie: "1", NDPS: "42", DCompet: "2026-11-08", TpEmit: 1, FinNFSe: 0, CLocEmi: "3550308",
 		Prest: nfse.Prest{CNPJ: "11222333000181", RegTrib: nfse.RegTrib{OpSimpNac: 1, RegEspTrib: 0}},
 		Toma: &nfse.Pessoa{CNPJ: "99888777000166", XNome: "CLIENTE LTDA", Email: "financeiro@cliente.com.br",
 			End: &nfse.Endereco{EndNac: nfse.EndNac{CMun: "3550308", CEP: "01310100"}, XLgr: "AV PAULISTA", Nro: "1000", XBairro: "BELA VISTA"}},

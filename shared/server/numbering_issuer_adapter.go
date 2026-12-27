@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	issuerquery "github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/query"
-	issuerusecase "github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/usecase"
-	issuerdomain "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain"
+	issuerquery "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/query"
+	issuerusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/usecase"
+	issuerdomain "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain"
 )
 
 // numberingIssuerAdapter implementa a porta IssuerChecker da numeração sobre o issuer.

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
 )
 
 func nfceBody(issuerID, method, amount string) map[string]any {

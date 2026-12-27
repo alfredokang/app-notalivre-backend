@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
 )
 
 // Endereços da Sefin Nacional.

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/valueobject"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
 )
 
 // ExpiryWarningDays é quando o aviso de vencimento começa. Trinta dias é o prazo realista

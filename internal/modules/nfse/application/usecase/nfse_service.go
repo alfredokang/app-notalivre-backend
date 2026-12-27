@@ -11,14 +11,14 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // Service é a fachada do módulo.
@@ -293,7 +293,7 @@ func build(d Draft, issuer output.Issuer, n int, now time.Time) (*nfse.DPS, erro
 	}
 	tpAmb := env(issuer.Environment)
 	dps := &nfse.DPS{InfDPS: nfse.InfDPS{
-		ID: id, TpAmb: tpAmb, DhEmi: nfse.Timestamp(now.In(tz)), VerAplic: "kang-fiscal",
+		ID: id, TpAmb: tpAmb, DhEmi: nfse.Timestamp(now.In(tz)), VerAplic: "notalivre",
 		Serie: strconv.Itoa(d.Series), NDPS: strconv.Itoa(n), DCompet: comp.In(tz).Format("2006-01-02"),
 		TpEmit: 1, FinNFSe: 0, CLocEmi: issuer.CityCode,
 		Prest: nfse.Prest{CNPJ: issuer.CNPJ, IM: issuer.MunicipalRegistration, RegTrib: reg},

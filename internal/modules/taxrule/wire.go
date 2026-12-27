@@ -6,10 +6,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	adapterhttp "github.com/alfredokang/kang-fiscal/internal/modules/taxrule/adapter/http"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/adapter/http/handler"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/infrastructure/persistence/postgres"
+	adapterhttp "github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/adapter/http"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/adapter/http/handler"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/infrastructure/persistence/postgres"
 )
 
 // Module expõe o serviço (a emissão vai pedir perfil e alíquota por porta) e as rotas.

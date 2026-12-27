@@ -5,8 +5,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/entity"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/entity"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/valueobject"
 )
 
 // Sealed é o .pfx e a senha já cifrados. O tipo existe para que o repositório nunca

@@ -42,7 +42,7 @@ func TestModuleBoundaries(t *testing.T) {
 			for _, imp := range file.Imports {
 				importPath := strings.Trim(imp.Path.Value, `"`)
 
-				const prefix = "github.com/alfredokang/kang-fiscal/internal/modules/"
+				const prefix = "github.com/alfredokang/app-notalivre-backend/internal/modules/"
 				if !strings.HasPrefix(importPath, prefix) {
 					continue
 				}
@@ -79,7 +79,7 @@ func TestDomainPurity(t *testing.T) {
 		"github.com/go-chi",
 		"github.com/redis",
 		"github.com/jackc",
-		"github.com/alfredokang/kang-fiscal/shared/",
+		"github.com/alfredokang/app-notalivre-backend/shared/",
 	}
 
 	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
@@ -128,7 +128,7 @@ func modulesRoot(t *testing.T) string {
 // importa sem subir a API. Se ele importar `internal/` — que o compilador proíbe fora deste
 // repositório — ou `shared/`, quem fizer `go get` leva junto banco, log e HTTP que não pediu.
 func TestPkgIsStandalone(t *testing.T) {
-	const module = "github.com/alfredokang/kang-fiscal/"
+	const module = "github.com/alfredokang/app-notalivre-backend/"
 	root := filepath.Join("..", "pkg")
 
 	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {

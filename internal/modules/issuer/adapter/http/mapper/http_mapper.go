@@ -2,10 +2,10 @@
 package mapper
 
 import (
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/adapter/http/request"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/adapter/http/response"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/adapter/http/request"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/adapter/http/response"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/dto"
 )
 
 // ToFiscalData converte o corpo em command.

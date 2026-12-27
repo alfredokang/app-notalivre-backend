@@ -1,4 +1,4 @@
-# Plano do Kang Fiscal
+# Plano do NotaLivre
 
 > Decidido em 2026-11-08. Este documento diz **o que vem em cada fase** e por quê. As
 > regras de como o código é escrito estão na [Constituição](../CONSTITUTION.md).
@@ -9,9 +9,9 @@ Quem precisa emitir nota no Brasil hoje tem duas saídas: pagar um provedor por 
 usar uma biblioteca em PHP, C#, Java ou Delphi. Em Go não existe um emissor completo, e
 nenhum dos que existem cobre a reforma tributária (ver [referências](01-referencias.md)).
 
-O Kang Fiscal entrega duas coisas no mesmo repositório:
+O NotaLivre entrega duas coisas no mesmo repositório:
 
-1. **A API em Docker**, para qualquer linguagem: `docker run alfredokang/kang-fiscal`.
+1. **A API em Docker**, para qualquer linguagem: `docker run alfredokang/notalivre`.
 2. **A biblioteca Go (`pkg/`)**, para quem quer embutir a emissão sem subir outro serviço.
 
 A API usa a própria biblioteca por dentro: o código fiscal é um só.

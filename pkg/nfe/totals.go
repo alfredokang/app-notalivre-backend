@@ -1,6 +1,6 @@
 package nfe
 
-import "github.com/alfredokang/kang-fiscal/pkg/decimal"
+import "github.com/alfredokang/app-notalivre-backend/pkg/decimal"
 
 // ComputeTotals soma os itens já calculados e devolve o grupo total.
 //

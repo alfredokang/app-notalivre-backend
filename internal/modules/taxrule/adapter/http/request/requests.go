@@ -2,7 +2,7 @@
 // ("18.00") ou número JSON e nunca passam por float (decimal.Fixed lê o texto).
 package request
 
-import "github.com/alfredokang/kang-fiscal/pkg/decimal"
+import "github.com/alfredokang/app-notalivre-backend/pkg/decimal"
 
 // ProfileRequest é o PUT /v1/admin/tax-profiles/{code}.
 type ProfileRequest struct {

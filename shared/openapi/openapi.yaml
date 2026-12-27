@@ -1,7 +1,7 @@
 openapi: 3.1.0
 
 info:
-  title: Kang Fiscal — API
+  title: NotaLivre — API
   version: 0.6.0
   license:
     name: Apache-2.0
@@ -16,7 +16,7 @@ info:
     `Authorization: Bearer <token>`.
 
     - **`/v1/admin/...`** usa o `ADMIN_TOKEN` da instalação. É o caminho de quem roda o
-      Kang Fiscal para a própria empresa.
+      NotaLivre para a própria empresa.
     - **`/v1/...`** usa uma credencial por tenant (`kf_...`), criada em
       `POST /v1/admin/credentials`, com escopos `setup`, `nfe:write` e `nfe:read`.
 
@@ -26,7 +26,7 @@ info:
     requisição com a mesma chave devolve a mesma nota, sem novo envio; a mesma chave com outro
     corpo é recusada (409). Quando a SEFAZ ou a Sefin não respondem, a nota fica `uncertain`
     (HTTP 202) e é consultada antes de qualquer reenvio — repita a requisição ou deixe o
-    `kang-fiscal worker` resolver.
+    `notalivre worker` resolver.
 
     ## Convenções
 
@@ -499,7 +499,7 @@ paths:
     post:
       tags: [Recebimento]
       summary: Busca as notas emitidas contra o CNPJ (DistribuiçãoDF-e)
-      description: A SEFAZ bloqueia por uma hora quem consulta sem documento novo; o Kang Fiscal recusa antes (429).
+      description: A SEFAZ bloqueia por uma hora quem consulta sem documento novo; o NotaLivre recusa antes (429).
       parameters: [{ $ref: "#/components/parameters/IssuerID" }]
       responses:
         "200":

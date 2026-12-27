@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
 )
 
 // Healthcheck é o HEALTHCHECK da imagem.

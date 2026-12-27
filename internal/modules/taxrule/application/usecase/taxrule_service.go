@@ -5,13 +5,13 @@ import (
 	"context"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/tax"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/tax"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // TaxRuleService é a fachada do módulo.

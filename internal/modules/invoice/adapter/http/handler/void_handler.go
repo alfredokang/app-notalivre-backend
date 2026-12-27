@@ -5,11 +5,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 type voidRequest struct {

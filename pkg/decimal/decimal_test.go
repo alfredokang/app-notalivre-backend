@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
 )
 
 func mustParse(t *testing.T, s string, scale uint8) decimal.Fixed {

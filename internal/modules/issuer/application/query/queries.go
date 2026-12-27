@@ -1,7 +1,7 @@
 // Package query são as leituras do módulo.
 package query
 
-import "github.com/alfredokang/kang-fiscal/shared/pagination"
+import "github.com/alfredokang/app-notalivre-backend/shared/pagination"
 
 // GetIssuer lê um emitente.
 type GetIssuer struct {

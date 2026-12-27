@@ -8,13 +8,13 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/accesskey"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfce"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/tax"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/accesskey"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfce"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/tax"
 )
 
 // HomologationName é o que a SEFAZ exige no nome do destinatário em homologação
@@ -221,7 +221,7 @@ func Build(d Draft, issuer IssuerSnapshot, number, code int, taxes []tax.Result)
 		Ide: nfe.Ide{CUF: ufCode, CNF: k[35:43], NatOp: clean(d.NatOp, 60), Mod: d.Model, Serie: d.Series, NNF: number,
 			DhEmi: issued.Format("2006-01-02T15:04:05-07:00"), TpNF: 1, IdDest: idDest, CMunFG: issuer.Address.CityCode,
 			TpImp: tpImp, TpEmis: tpEmis, CDV: int(k[43] - '0'), TpAmb: tpAmb, FinNFe: orDefault(d.Purpose, 1), IndFinal: indFinal,
-			IndPres: presence, ProcEmi: 0, VerProc: "kang-fiscal"},
+			IndPres: presence, ProcEmi: 0, VerProc: "notalivre"},
 		Emit: nfe.Emit{CNPJ: issuer.CNPJ, XNome: clean(issuer.Name, 60), XFant: clean(issuer.TradeName, 60),
 			EnderEmit: address(issuer.Address, true), IE: issuer.IE, CRT: issuer.CRT},
 		Dest:       recipient(d.Recipient, tpAmb),

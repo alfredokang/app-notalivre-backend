@@ -4,9 +4,9 @@ package output
 import (
 	"context"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/entity"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/valueobject"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/entity"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // IssuerRepository persiste o emitente. Toda leitura recebe o tenant: o repositório nunca

@@ -4,15 +4,15 @@ import (
 	"context"
 	"errors"
 
-	certcmd "github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/command"
-	certusecase "github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/usecase"
-	certdomain "github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
-	dfeout "github.com/alfredokang/kang-fiscal/internal/modules/dfe/application/port/output"
-	dfedomain "github.com/alfredokang/kang-fiscal/internal/modules/dfe/domain"
-	issuerquery "github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/query"
-	issuerusecase "github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/usecase"
-	issuerdomain "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
+	certcmd "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/command"
+	certusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/usecase"
+	certdomain "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
+	dfeout "github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/application/port/output"
+	dfedomain "github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/domain"
+	issuerquery "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/query"
+	issuerusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/usecase"
+	issuerdomain "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
 )
 
 // dfeAdapter implementa as portas do recebimento sobre o issuer e o certificate.

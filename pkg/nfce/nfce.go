@@ -20,7 +20,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
 )
 
 //go:embed urls.json

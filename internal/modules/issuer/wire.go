@@ -6,10 +6,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	adapterhttp "github.com/alfredokang/kang-fiscal/internal/modules/issuer/adapter/http"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/adapter/http/handler"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/infrastructure/persistence/postgres"
+	adapterhttp "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/adapter/http"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/adapter/http/handler"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/infrastructure/persistence/postgres"
 )
 
 // Module expõe o que o composition root precisa. O IssuerService é público porque os

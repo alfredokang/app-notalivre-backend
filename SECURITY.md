@@ -1,6 +1,6 @@
 # Segurança
 
-O Kang Fiscal guarda certificados digitais e emite documentos com valor legal. Uma falha
+O NotaLivre guarda certificados digitais e emite documentos com valor legal. Uma falha
 aqui pode expor o certificado de uma empresa ou permitir emitir nota em nome dela.
 
 ## Como relatar uma falha
@@ -16,7 +16,7 @@ crédito a quem relatou, se a pessoa quiser.
 
 ## Versões com correção
 
-Só a versão mais recente da imagem `alfredokang/kang-fiscal` recebe correções de
+Só a versão mais recente da imagem `alfredokang/notalivre` recebe correções de
 segurança. Fixe uma versão em produção, mas acompanhe as novas.
 
 ## O que o projeto já faz

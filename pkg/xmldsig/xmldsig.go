@@ -88,7 +88,7 @@ func Sign(doc []byte, tag string, signer Signer) ([]byte, error) {
 	// Insere com o SignatureValue vazio, relê e canonicaliza o SignedInfo no lugar onde
 	// ele vai ficar. Assim as declarações de namespace herdadas são as reais, em qualquer
 	// documento — e não uma suposição sobre onde ele vai ser embutido.
-	const placeholder = "\x00KANG-FISCAL-SIGNATURE\x00"
+	const placeholder = "\x00NOTALIVRE-SIGNATURE\x00"
 	block := `<Signature xmlns="` + NamespaceDSig + `">` + signedInfo(id, digest) +
 		`<SignatureValue>` + placeholder + `</SignatureValue>` +
 		`<KeyInfo><X509Data><X509Certificate>` + base64.StdEncoding.EncodeToString(cert) +

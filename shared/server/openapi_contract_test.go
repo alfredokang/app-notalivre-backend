@@ -10,9 +10,9 @@ import (
 	"github.com/go-chi/chi/v5"
 	"gopkg.in/yaml.v3"
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/openapi"
-	"github.com/alfredokang/kang-fiscal/shared/server"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/openapi"
+	"github.com/alfredokang/app-notalivre-backend/shared/server"
 )
 
 // TestOpenAPICobreTodasAsRotas é o contrapeso de escrever a especificação à mão: ela é a

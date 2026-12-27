@@ -3,9 +3,9 @@ package nfe_test
 import (
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
 )
 
 func d(s string, scale uint8) nfe.Dec { return mustDec(s, scale) }

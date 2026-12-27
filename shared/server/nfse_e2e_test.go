@@ -10,11 +10,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/server"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/server"
 )
 
 const nfseKey = "35503082211222333000181000000000000126110000000017"
@@ -196,7 +196,7 @@ func TestNFSeNacional(t *testing.T) {
 	}
 }
 
-// A Sefin gerou a nota, mas a resposta se perdeu: o Kang Fiscal consulta pelo Id da DPS e
+// A Sefin gerou a nota, mas a resposta se perdeu: o NotaLivre consulta pelo Id da DPS e
 // recupera a nota, em vez de reenviar e gerar uma segunda NFS-e.
 func TestNFSeTimeoutNaoDuplica(t *testing.T) {
 	f := &fakeSefin{}

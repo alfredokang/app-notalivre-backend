@@ -4,9 +4,9 @@ package input
 import (
 	"context"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/dto"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
 )
 
 // CertificateAdmin é o que a rota de administração usa.

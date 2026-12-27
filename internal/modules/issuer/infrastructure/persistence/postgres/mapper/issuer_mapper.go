@@ -4,10 +4,10 @@ package mapper
 import (
 	"database/sql"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/entity"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/valueobject"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/infrastructure/persistence/postgres/model"
-	"github.com/alfredokang/kang-fiscal/pkg/document"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/entity"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/infrastructure/persistence/postgres/model"
+	"github.com/alfredokang/app-notalivre-backend/pkg/document"
 )
 
 // ToModel converte o agregado em linha.

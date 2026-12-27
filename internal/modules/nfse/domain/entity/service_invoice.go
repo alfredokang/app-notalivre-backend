@@ -1,4 +1,4 @@
-// Package entity contém a NFS-e emitida pelo Kang Fiscal.
+// Package entity contém a NFS-e emitida pelo NotaLivre.
 package entity
 
 import (

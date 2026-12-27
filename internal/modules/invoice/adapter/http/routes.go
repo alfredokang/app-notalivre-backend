@@ -4,7 +4,7 @@ package http
 import (
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/adapter/http/handler"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/adapter/http/handler"
 )
 
 // RegisterAdminRoutes pendura a varredura de inutilização.

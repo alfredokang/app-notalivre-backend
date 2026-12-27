@@ -1,6 +1,6 @@
 package main
 
-import "github.com/alfredokang/kang-fiscal/cmd/api"
+import "github.com/alfredokang/app-notalivre-backend/cmd/api"
 
 func main() {
 	api.Execute()

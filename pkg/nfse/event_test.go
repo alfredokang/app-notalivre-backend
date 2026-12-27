@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 func signedEvent(t *testing.T, c nfse.Cancellation) []byte {

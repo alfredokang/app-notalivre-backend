@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/server"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/server"
 )
 
 // fakeSefaz responde como a autorizadora, com o comportamento que o teste escolher.

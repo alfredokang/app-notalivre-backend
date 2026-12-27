@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
 )
 
 // ContingencyRepository é a implementação Postgres do estado de contingência.

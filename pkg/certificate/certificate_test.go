@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
 )
 
 func TestCarregaECnpjAlfanumerico(t *testing.T) {

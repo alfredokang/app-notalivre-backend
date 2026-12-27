@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
 )
 
 const issuerRef = "01a1bb1a-a6ac-72fd-9d66-8078b42feefd"

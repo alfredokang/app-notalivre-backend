@@ -9,7 +9,7 @@ import (
 // EnvConfig é o contrato de configuração do serviço.
 //
 // Tudo que varia entre instalações mora aqui. Quem baixa a imagem do Docker Hub configura o
-// Kang Fiscal só por variável de ambiente — nenhum arquivo precisa ser editado dentro do
+// NotaLivre só por variável de ambiente — nenhum arquivo precisa ser editado dentro do
 // contêiner.
 type EnvConfig struct {
 	// HTTP
@@ -51,7 +51,7 @@ type EnvConfig struct {
 	VoidAfterHours   int `envconfig:"VOID_AFTER_HOURS" default:"24"`
 
 	// Responsável técnico (infRespTec): a empresa que mantém o sistema emissor. Várias UFs
-	// exigem; quem instala o Kang Fiscal para clientes informa os próprios dados.
+	// exigem; quem instala o NotaLivre para clientes informa os próprios dados.
 	RespTecCNPJ    string `envconfig:"RESP_TEC_CNPJ"`
 	RespTecContact string `envconfig:"RESP_TEC_CONTACT"`
 	RespTecEmail   string `envconfig:"RESP_TEC_EMAIL"`

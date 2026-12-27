@@ -2,10 +2,10 @@
 package mapper
 
 import (
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/dto"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/entity"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/factory"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/factory"
 )
 
 // ToDTO converte o agregado.

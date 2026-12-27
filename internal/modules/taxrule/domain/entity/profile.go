@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/tax"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/tax"
 )
 
 var codePattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{1,39}$`)

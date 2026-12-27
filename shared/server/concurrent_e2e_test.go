@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
 )
 
 // A mesma venda chegando dez vezes AO MESMO TEMPO (o cliente que não esperou a resposta)

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
 )
 
 func createKey(t *testing.T, h http.Handler, tenant string, scopes ...string) (string, string) {

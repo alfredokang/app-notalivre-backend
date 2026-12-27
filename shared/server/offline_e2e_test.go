@@ -7,9 +7,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
-	"github.com/alfredokang/kang-fiscal/shared/server"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/shared/server"
 )
 
 // offlineSefaz: a SEFAZ não responde às NFC-e online; responde às offline (tpEmis 9) quando

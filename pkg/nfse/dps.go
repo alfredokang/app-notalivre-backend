@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
 )
 
 // Namespace é o namespace da DPS e da NFS-e.

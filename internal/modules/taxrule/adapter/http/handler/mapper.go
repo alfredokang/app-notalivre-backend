@@ -1,13 +1,13 @@
 package handler
 
 import (
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/adapter/http/request"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/adapter/http/response"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/tax"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/adapter/http/request"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/adapter/http/response"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/tax"
 )
 
 func toRules(r request.Rules) tax.Profile {

@@ -1,4 +1,4 @@
-// Package decimal é o número de ponto fixo de todo valor fiscal do Kang Fiscal.
+// Package decimal é o número de ponto fixo de todo valor fiscal do NotaLivre.
 //
 // O leiaute da NF-e mistura escalas: vProd tem 2 casas, qCom até 4, vUnCom até 10 e as
 // alíquotas 4. E a SEFAZ recalcula os totais e rejeita a nota por um centavo. Com float64, a

@@ -16,27 +16,27 @@ import (
 	chimw "github.com/go-chi/chi/v5/middleware"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate"
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential"
-	"github.com/alfredokang/kang-fiscal/internal/modules/dfe"
-	dfeout "github.com/alfredokang/kang-fiscal/internal/modules/dfe/application/port/output"
-	dfeusecase "github.com/alfredokang/kang-fiscal/internal/modules/dfe/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice"
-	invoiceout "github.com/alfredokang/kang-fiscal/internal/modules/invoice/application/port/output"
-	invoiceusecase "github.com/alfredokang/kang-fiscal/internal/modules/invoice/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse"
-	nfseout "github.com/alfredokang/kang-fiscal/internal/modules/nfse/application/port/output"
-	nfseusecase "github.com/alfredokang/kang-fiscal/internal/modules/nfse/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering"
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/logger"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
-	"github.com/alfredokang/kang-fiscal/shared/openapi"
-	"github.com/alfredokang/kang-fiscal/shared/secretbox"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/dfe"
+	dfeout "github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/application/port/output"
+	dfeusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice"
+	invoiceout "github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/application/port/output"
+	invoiceusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse"
+	nfseout "github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/application/port/output"
+	nfseusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/logger"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/shared/openapi"
+	"github.com/alfredokang/app-notalivre-backend/shared/secretbox"
 )
 
 // Server é a API HTTP.
@@ -135,7 +135,7 @@ func (s *Server) routes() chi.Router {
 		v1.Use(chimw.Timeout(60 * time.Second))
 		// /v1/admin: só o ADMIN_TOKEN. Administra a instalação (credenciais, alíquotas da
 		// reforma, varredura) e mantém o acesso completo ao tenant default — quem roda o
-		// Kang Fiscal para a própria empresa não precisa de credencial nenhuma.
+		// NotaLivre para a própria empresa não precisa de credencial nenhuma.
 		v1.Route("/admin", func(admin chi.Router) {
 			admin.Use(middleware.AdminToken(config.Env.AdminToken))
 			credentialModule.RegisterAdminRoutes(admin)
@@ -164,7 +164,7 @@ func (s *Server) routes() chi.Router {
 }
 
 // respTec é o responsável técnico pelo sistema emissor (infRespTec), exigido em várias UFs.
-// Quem instala o Kang Fiscal para clientes informa o próprio CNPJ; vazio, o grupo não vai.
+// Quem instala o NotaLivre para clientes informa o próprio CNPJ; vazio, o grupo não vai.
 func respTec() *nfe.InfRespTec {
 	e := config.Env
 	if e.RespTecCNPJ == "" {
@@ -201,7 +201,7 @@ func (s *Server) Start() error {
 
 	errCh := make(chan error, 1)
 	go func() {
-		logger.SugaredLogger.Infof("Kang Fiscal ouvindo em :%s", config.Env.ApiPort)
+		logger.SugaredLogger.Infof("NotaLivre ouvindo em :%s", config.Env.ApiPort)
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err
 		}

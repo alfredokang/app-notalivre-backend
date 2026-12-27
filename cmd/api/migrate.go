@@ -9,9 +9,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/database/postgres"
-	"github.com/alfredokang/kang-fiscal/shared/logger"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/database/postgres"
+	"github.com/alfredokang/app-notalivre-backend/shared/logger"
 )
 
 // moduleMigrationPaths é a lista de módulos com migrations, na ordem de aplicação.

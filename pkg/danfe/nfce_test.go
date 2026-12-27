@@ -10,11 +10,11 @@ import (
 	zxqr "github.com/makiuchi-d/gozxing/qrcode"
 	qrcode "github.com/skip2/go-qrcode"
 
-	"github.com/alfredokang/kang-fiscal/pkg/danfe"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfce"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/danfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfce"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
 )
 
 func nfceSigned(t *testing.T) ([]byte, string) {

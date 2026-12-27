@@ -7,10 +7,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain/entity"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
 )
 
 type cancelRequest struct {

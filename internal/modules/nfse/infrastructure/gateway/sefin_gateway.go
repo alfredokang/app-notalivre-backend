@@ -6,9 +6,9 @@ import (
 	"crypto/x509"
 	"sync"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
 )
 
 // Gateway carrega a cadeia ICP-Brasil uma vez e cria um cliente por chamada.

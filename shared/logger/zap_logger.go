@@ -7,7 +7,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"go.uber.org/zap"
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
 )
 
 var (

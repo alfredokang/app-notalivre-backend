@@ -9,11 +9,11 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 // CancelCommand é o pedido de cancelamento.

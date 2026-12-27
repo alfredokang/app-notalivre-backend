@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/dfe/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/domain/entity"
 )
 
 func TestCursorRespeitaAEsperaDaSefaz(t *testing.T) {

@@ -7,12 +7,12 @@ import (
 	"errors"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/entity"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/valueobject"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/infrastructure/persistence/postgres/mapper"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/infrastructure/persistence/postgres/model"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/entity"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/infrastructure/persistence/postgres/mapper"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/infrastructure/persistence/postgres/model"
 )
 
 const publicColumns = `id, tenant_id, issuer_ref, holder_name, cnpj, ca_name, serial,

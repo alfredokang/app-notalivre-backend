@@ -140,7 +140,7 @@ func (t *Table) Resolve(model Model, uf string, env Environment, service Service
 	return ep, nil
 }
 
-// Override troca um endereço sem esperar uma versão nova do Kang Fiscal — a SEFAZ muda
+// Override troca um endereço sem esperar uma versão nova do NotaLivre — a SEFAZ muda
 // endereço com aviso de dias.
 func (t *Table) Override(model Model, authorizer string, env Environment, service Service, ep Endpoint) {
 	m := fmt.Sprint(int(model))

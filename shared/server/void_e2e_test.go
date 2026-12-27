@@ -8,9 +8,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
 )
 
 func TestVarreduraInutilizaSoOsBuracos(t *testing.T) {

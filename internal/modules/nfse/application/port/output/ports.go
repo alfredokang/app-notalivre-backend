@@ -5,10 +5,10 @@ import (
 	"context"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // Issuer é o prestador, congelado na DPS.

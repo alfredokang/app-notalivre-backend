@@ -21,8 +21,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/danfe/internal/pdf"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/danfe/internal/pdf"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
 )
 
 // ErrNotNFe: o XML não é uma NF-e nem um nfeProc.
@@ -46,7 +46,7 @@ type proc struct {
 	} `xml:"protNFe"`
 }
 
-// icmsAny lê o grupo de ICMS de qualquer CST, inclusive os que o Kang Fiscal não emite
+// icmsAny lê o grupo de ICMS de qualquer CST, inclusive os que o NotaLivre não emite
 // (ICMSSN202, ICMS10...): o DANFE imprime nota de qualquer emissor.
 type icmsAny struct {
 	Groups []struct {
@@ -409,7 +409,7 @@ func (r *renderer) additional(y float64) {
 	r.page.TextWrapped(margin+1, y+3, iw-2, strings.TrimSpace(b.String()), small, 9)
 	r.page.Rect(margin+iw, y, width-iw, 28, 0.2)
 	r.page.Text(margin+iw+0.8, y+0.6, "RESERVADO AO FISCO", label)
-	r.page.Text(margin, y+29, "Gerado por Kang Fiscal — github.com/alfredokang/kang-fiscal", pdf.Style{Size: 4.5, Gray: 0.4})
+	r.page.Text(margin, y+29, "Gerado por NotaLivre — github.com/alfredokang/app-notalivre-backend", pdf.Style{Size: 4.5, Gray: 0.4})
 }
 
 // stamp carimba homologação e cancelamento em diagonal leve, sem cobrir os dados.

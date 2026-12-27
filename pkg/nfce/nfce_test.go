@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/accesskey"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/accesskey"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
 
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfce"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfce"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
 )
 
 func TestTodasAsUFsTemURL(t *testing.T) {

@@ -5,12 +5,12 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/adapter/http/response"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/adapter/http/response"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
 )
 
 type cancelRequest struct {

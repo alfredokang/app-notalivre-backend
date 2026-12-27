@@ -7,9 +7,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/dfe/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/dfe/domain/entity"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // Repository é a implementação Postgres.

@@ -7,9 +7,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfe/nfetest"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
-	"github.com/alfredokang/kang-fiscal/shared/server"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe/nfetest"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/shared/server"
 )
 
 // SEFAZ-SP parada (108): a nota é recusada, a SVC-AN é ligada e a MESMA venda sai por lá,

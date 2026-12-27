@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/entity"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/entity"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/valueobject"
 )
 
 // RawAddress é o endereço como chegou de fora.

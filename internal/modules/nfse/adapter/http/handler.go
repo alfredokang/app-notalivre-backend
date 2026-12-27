@@ -12,15 +12,15 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/application/usecase"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/nfse/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/danfe"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/nfse/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/danfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // Handler atende as rotas.

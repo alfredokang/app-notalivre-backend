@@ -5,7 +5,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/domain/entity"
 )
 
 // KeyRepository guarda as credenciais.

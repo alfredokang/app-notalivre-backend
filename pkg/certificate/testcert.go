@@ -28,7 +28,7 @@ func TestPFX(holder, cnpj, password string, notAfter time.Time) ([]byte, error) 
 	}
 	tmpl := &x509.Certificate{
 		SerialNumber:    big.NewInt(time.Now().UnixNano()),
-		Subject:         pkix.Name{CommonName: holder + ":" + cnpj, Organization: []string{"Kang Fiscal (teste)"}},
+		Subject:         pkix.Name{CommonName: holder + ":" + cnpj, Organization: []string{"NotaLivre (teste)"}},
 		NotBefore:       time.Now().Add(-time.Hour),
 		NotAfter:        notAfter,
 		KeyUsage:        x509.KeyUsageDigitalSignature,

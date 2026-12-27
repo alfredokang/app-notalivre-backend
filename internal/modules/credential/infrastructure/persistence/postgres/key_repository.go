@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/domain/entity"
 )
 
 const columns = `id, tenant_id, name, prefix, hash, scopes, created_at, last_used_at, revoked_at`

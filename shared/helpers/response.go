@@ -7,7 +7,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"go.uber.org/zap"
 
-	"github.com/alfredokang/kang-fiscal/shared/logger"
+	"github.com/alfredokang/app-notalivre-backend/shared/logger"
 )
 
 // ErrorResponse é o formato único de erro da API.

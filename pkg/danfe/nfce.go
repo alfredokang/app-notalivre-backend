@@ -6,8 +6,8 @@ import (
 
 	qrcode "github.com/skip2/go-qrcode"
 
-	"github.com/alfredokang/kang-fiscal/pkg/danfe/internal/pdf"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/danfe/internal/pdf"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
 )
 
 // Bobina de 80 mm: 72 mm úteis com a margem que as impressoras térmicas exigem.
@@ -147,7 +147,7 @@ func (r *renderer) renderNFCe(supl *nfe.InfNFeSupl) ([]byte, error) {
 	if r.opts.Canceled {
 		center("NOTA CANCELADA", pdf.Style{Font: pdf.Bold, Size: 10})
 	}
-	center("Gerado por Kang Fiscal", pdf.Style{Size: 4.5, Gray: 0.4})
+	center("Gerado por NotaLivre", pdf.Style{Size: 4.5, Gray: 0.4})
 	return r.doc.Bytes()
 }
 

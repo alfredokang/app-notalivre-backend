@@ -9,9 +9,9 @@ import (
 
 	qrcode "github.com/skip2/go-qrcode"
 
-	"github.com/alfredokang/kang-fiscal/pkg/danfe/internal/pdf"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/ibge"
+	"github.com/alfredokang/app-notalivre-backend/pkg/danfe/internal/pdf"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/ibge"
 )
 
 // ErrNotNFSe: o XML não é uma NFS-e do padrão nacional.
@@ -292,7 +292,7 @@ func (r *nfseRenderer) render() ([]byte, error) {
 	r.ibscbs()
 	r.totals()
 	r.additional()
-	pg.Text(margin+1, pdf.A4Height-margin-3, "Gerado por Kang Fiscal — github.com/alfredokang/kang-fiscal", pdf.Style{Size: 4.5, Gray: 0.4})
+	pg.Text(margin+1, pdf.A4Height-margin-3, "Gerado por NotaLivre — github.com/alfredokang/app-notalivre-backend", pdf.Style{Size: 4.5, Gray: 0.4})
 	if r.opts.Canceled {
 		pg.TextCenter(margin, width, 140, "CANCELADA", pdf.Style{Font: pdf.Bold, Size: 60, Gray: 0.8})
 	}

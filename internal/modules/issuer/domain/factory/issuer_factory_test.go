@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/factory"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/factory"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain/valueobject"
 )
 
 var now = time.Date(2026, 11, 8, 12, 0, 0, 0, time.UTC)

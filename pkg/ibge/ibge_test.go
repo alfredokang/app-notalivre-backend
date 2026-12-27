@@ -3,7 +3,7 @@ package ibge_test
 import (
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/ibge"
+	"github.com/alfredokang/app-notalivre-backend/pkg/ibge"
 )
 
 func TestMunicipios(t *testing.T) {

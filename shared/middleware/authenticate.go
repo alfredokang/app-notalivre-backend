@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
 )
 
 // Principal é quem fez a requisição.
@@ -90,7 +90,7 @@ func RequireScope(rule func(*http.Request) string) func(http.Handler) http.Handl
 
 // RateLimit limita as requisições por credencial numa janela de um minuto, em memória.
 //
-// Em memória e por réplica, de propósito: o Kang Fiscal só exige Postgres (Constituição,
+// Em memória e por réplica, de propósito: o NotaLivre só exige Postgres (Constituição,
 // Art. 0), e o limite existe para conter abuso e laço de integração, não para cobrar uso.
 func RateLimit(perMinute int) func(http.Handler) http.Handler {
 	if perMinute <= 0 {

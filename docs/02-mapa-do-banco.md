@@ -21,4 +21,4 @@ como de algum módulo.
 | `invoice_contingency` | `invoice` | O estado de contingência por UF, modelo e ambiente: SVC ativa (SVCAN/SVCRS), motivo, início (o dhCont das notas) e as falhas de conexão seguidas. Sem tenant: a SEFAZ é a mesma para todos. |
 | `invoice_events` | `invoice` | Cancelamentos (110111) e cartas de correção (110110): evento assinado gravado antes do envio, cStat, protocolo e o procEventoNFe. Registrado é imutável (gatilho). Tipo+sequência únicos por nota, exceto os rejeitados. |
 | `invoice_voids` | `invoice` | As inutilizações de faixa: pedido assinado gravado antes do envio, cStat, protocolo, procInutNFe e as reservas que a faixa fecha. Homologada é imutável (gatilho). |
-| `schema_migrations` | — | O que o `kang-fiscal migrate` já aplicou, por módulo e arquivo. |
+| `schema_migrations` | — | O que o `notalivre migrate` já aplicou, por módulo e arquivo. |

@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/pkg/accesskey"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/pkg/accesskey"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 // CNPJ é o emitente dos testes.
@@ -47,7 +47,7 @@ func Ide(t testing.TB, model, number int) (nfe.Ide, string) {
 	return nfe.Ide{CUF: 35, CNF: k[35:43], NatOp: "VENDA DE MERCADORIA", Mod: model, Serie: 1, NNF: number,
 		DhEmi: issued.Format("2006-01-02T15:04:05-07:00"), TpNF: 1, IdDest: 1, CMunFG: "3550308", TpImp: tpImp,
 		TpEmis: 1, CDV: int(k[43] - '0'), TpAmb: 2, FinNFe: 1, IndFinal: 1, IndPres: indPres, ProcEmi: 0,
-		VerProc: "kang-fiscal-test"}, "NFe" + k
+		VerProc: "notalivre-test"}, "NFe" + k
 }
 
 // Sign serializa e assina com um certificado de teste, conferindo a própria assinatura.

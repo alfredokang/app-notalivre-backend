@@ -1,15 +1,15 @@
-# Sobe o Kang Fiscal completo: `docker compose up -d`.
+# Sobe o NotaLivre completo: `docker compose up -d`.
 #
 # Só Postgres é obrigatório (Constituição, Art. 0). As senhas abaixo são de
 # desenvolvimento — em produção, defina-as no .env ou no ambiente.
 services:
   postgres:
     image: postgres:18-alpine
-    container_name: kangfiscal_postgres
+    container_name: notalivre_postgres
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-kangfiscal}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kangfiscal}
-      POSTGRES_DB: ${POSTGRES_DB:-kangfiscal}
+      POSTGRES_USER: ${POSTGRES_USER:-notalivre}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notalivre}
+      POSTGRES_DB: ${POSTGRES_DB:-notalivre}
       # UTC no servidor também: o prazo de cancelamento conta horas a partir da emissão.
       TZ: UTC
       PGTZ: UTC
@@ -19,7 +19,7 @@ services:
       # Postgres 18 grava em /var/lib/postgresql/18/docker: o volume vai no diretório pai.
       - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kangfiscal}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-notalivre}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -27,28 +27,28 @@ services:
   # Aplica as migrations e sai. A API só sobe depois que ele termina bem.
   migrate:
     build: .
-    image: alfredokang/kang-fiscal:${IMAGE_TAG:-latest}
+    image: alfredokang/notalivre:${IMAGE_TAG:-latest}
     command: ["migrate"]
     env_file: [{ path: .env, required: false }]
     environment:
       POSTGRES_HOST: postgres
-      POSTGRES_USER: ${POSTGRES_USER:-kangfiscal}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kangfiscal}
-      POSTGRES_DB: ${POSTGRES_DB:-kangfiscal}
+      POSTGRES_USER: ${POSTGRES_USER:-notalivre}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notalivre}
+      POSTGRES_DB: ${POSTGRES_DB:-notalivre}
     depends_on:
       postgres:
         condition: service_healthy
     profiles: ["full"]
 
   api:
-    image: alfredokang/kang-fiscal:${IMAGE_TAG:-latest}
+    image: alfredokang/notalivre:${IMAGE_TAG:-latest}
     command: ["api"]
     env_file: [{ path: .env, required: false }]
     environment:
       POSTGRES_HOST: postgres
-      POSTGRES_USER: ${POSTGRES_USER:-kangfiscal}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kangfiscal}
-      POSTGRES_DB: ${POSTGRES_DB:-kangfiscal}
+      POSTGRES_USER: ${POSTGRES_USER:-notalivre}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notalivre}
+      POSTGRES_DB: ${POSTGRES_DB:-notalivre}
     ports:
       - "8080:8080"
     depends_on:
@@ -60,14 +60,14 @@ services:
   # Inutiliza os números que ficaram sem nota e concilia as notas sem resposta. Pode haver
   # mais de uma réplica: um advisory lock no Postgres garante uma varredura por vez.
   worker:
-    image: alfredokang/kang-fiscal:${IMAGE_TAG:-latest}
+    image: alfredokang/notalivre:${IMAGE_TAG:-latest}
     command: ["worker"]
     env_file: [{ path: .env, required: false }]
     environment:
       POSTGRES_HOST: postgres
-      POSTGRES_USER: ${POSTGRES_USER:-kangfiscal}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kangfiscal}
-      POSTGRES_DB: ${POSTGRES_DB:-kangfiscal}
+      POSTGRES_USER: ${POSTGRES_USER:-notalivre}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notalivre}
+      POSTGRES_DB: ${POSTGRES_DB:-notalivre}
     depends_on:
       migrate:
         condition: service_completed_successfully

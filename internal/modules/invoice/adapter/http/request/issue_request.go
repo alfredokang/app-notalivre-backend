@@ -2,7 +2,7 @@
 // chegam como "33.33" ou 33.33 e nunca passam por float.
 package request
 
-import "github.com/alfredokang/kang-fiscal/pkg/decimal"
+import "github.com/alfredokang/app-notalivre-backend/pkg/decimal"
 
 // IssueRequest é o POST /v1/nfe.
 type IssueRequest struct {

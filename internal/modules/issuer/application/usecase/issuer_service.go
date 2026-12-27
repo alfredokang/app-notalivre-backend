@@ -4,7 +4,7 @@ package usecase
 import (
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/port/output"
 )
 
 // IssuerService é a fachada do módulo: cada método vive no arquivo do seu caso de uso.

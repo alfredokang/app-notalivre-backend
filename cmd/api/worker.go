@@ -8,10 +8,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/database/postgres"
-	"github.com/alfredokang/kang-fiscal/shared/logger"
-	"github.com/alfredokang/kang-fiscal/shared/server"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/database/postgres"
+	"github.com/alfredokang/app-notalivre-backend/shared/logger"
+	"github.com/alfredokang/app-notalivre-backend/shared/server"
 )
 
 // workerLock é a chave do advisory lock do Postgres: com várias réplicas do worker, só uma

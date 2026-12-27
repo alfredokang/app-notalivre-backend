@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
 )
 
 func TestMotorTributario(t *testing.T) {

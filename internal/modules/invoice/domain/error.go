@@ -8,7 +8,7 @@ var (
 	ErrIdempotencyConflict = errors.New("esta Idempotency-Key já foi usada com outro conteúdo")
 	ErrRequiredField       = errors.New("campo obrigatório")
 	ErrInvalidRequest      = errors.New("pedido de emissão inválido")
-	ErrNotSupported        = errors.New("operação ainda não suportada pelo Kang Fiscal")
+	ErrNotSupported        = errors.New("operação ainda não suportada pelo NotaLivre")
 	ErrIssuerIncomplete    = errors.New("o cadastro do emitente está incompleto")
 	ErrNotFound            = errors.New("nota não encontrada")
 	ErrIssuerNotFound      = errors.New("emitente não encontrado")

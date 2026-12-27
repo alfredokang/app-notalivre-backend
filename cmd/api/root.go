@@ -17,8 +17,8 @@ var Version = "dev"
 // deploy sem ganho nenhum.
 func Execute() {
 	root := &cobra.Command{
-		Use:     "kang-fiscal",
-		Short:   "Kang Fiscal — emissor gratuito e open source de NF-e, NFC-e e NFS-e, feito por Alfredo Kang",
+		Use:     "notalivre",
+		Short:   "NotaLivre — emissor gratuito e open source de NF-e, NFC-e e NFS-e, feito por Alfredo Kang",
 		Version: Version,
 	}
 

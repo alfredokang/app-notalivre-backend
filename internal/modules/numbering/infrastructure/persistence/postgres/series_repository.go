@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/domain/entity"
 )
 
 // SeriesRepository é a implementação Postgres.

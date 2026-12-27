@@ -4,10 +4,10 @@ package output
 import (
 	"context"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/dfe/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/dfe/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // Issuer é o que este módulo precisa do emitente (aqui, o destinatário das notas).

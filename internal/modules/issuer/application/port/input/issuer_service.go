@@ -4,9 +4,9 @@ package input
 import (
 	"context"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/dto"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/query"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/query"
 )
 
 // IssuerCommands são as escritas.

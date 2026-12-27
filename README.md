@@ -1,4 +1,4 @@
-# Kang Fiscal
+# NotaLivre
 
 **Emissor gratuito e open source de NF-e, NFC-e e NFS-e, pronto para a reforma tributária (IBS, CBS e IS) e para os tributos atuais.**
 
@@ -14,7 +14,7 @@ seus projetos.
 
 ---
 
-## Por que o Kang Fiscal
+## Por que o NotaLivre
 
 - **Auto-hospedado e gratuito.** Sem mensalidade por nota, sem mandar o certificado da sua
   empresa para o servidor de ninguém.
@@ -35,7 +35,7 @@ Só com a imagem: siga [docs/docker-hub.md](docs/docker-hub.md).
 Com o código:
 
 ```bash
-git clone https://github.com/alfredokang/kang-fiscal && cd kang-fiscal
+git clone https://github.com/alfredokang/app-notalivre-backend && cd app-notalivre-backend
 cp .env.example .env
 # defina ADMIN_TOKEN e SECRETS_ENCRYPTION_KEY no .env (openssl rand -base64 32)
 docker compose --profile full up -d
@@ -46,8 +46,8 @@ Ou só a imagem, apontando para o seu Postgres:
 
 ```bash
 docker run --rm -e POSTGRES_HOST=... -e POSTGRES_USER=... -e POSTGRES_PASSWORD=... \
-  -e POSTGRES_DB=... alfredokang/kang-fiscal migrate
-docker run -d -p 8080:8080 -e ADMIN_TOKEN=... -e POSTGRES_HOST=... alfredokang/kang-fiscal
+  -e POSTGRES_DB=... alfredokang/notalivre migrate
+docker run -d -p 8080:8080 -e ADMIN_TOKEN=... -e POSTGRES_HOST=... alfredokang/notalivre
 ```
 
 ## Configuração
@@ -109,7 +109,7 @@ A mesma imagem roda tudo; o comando escolhe o papel:
   de cancelamento conta horas desde a emissão.
 - **Docker Swarm com Portainer:** as stacks prontas (banco, emissor e backup) e o passo a
   passo estão em [docs/03-deploy-swarm.md](docs/03-deploy-swarm.md).
-- **Fixe a versão da imagem** (`alfredokang/kang-fiscal:<versão>`) em vez de `latest`, e rode
+- **Fixe a versão da imagem** (`alfredokang/notalivre:<versão>`) em vez de `latest`, e rode
   o `migrate` a cada atualização.
 
 ## Primeiros passos
@@ -214,8 +214,8 @@ curl -X POST localhost:8080/v1/nfse -H "Authorization: Bearer $ADMIN_TOKEN" \
 }'
 ```
 
-O Sistema Nacional calcula IBS e CBS e devolve a NFS-e. Se a resposta se perder, o Kang
-Fiscal consulta a DPS pelo Id antes de pensar em reenviar: o mesmo serviço nunca vira duas
+O Sistema Nacional calcula IBS e CBS e devolve a NFS-e. Se a resposta se perder, o NotaLivre
+consulta a DPS pelo Id antes de pensar em reenviar: o mesmo serviço nunca vira duas
 notas. `GET /v1/nfse/{chave}/xml` baixa a NFS-e e `GET /v1/nfse/{chave}/danfse`, o DANFSe em PDF.
 
 Para cancelar:
@@ -228,13 +228,13 @@ curl -X POST localhost:8080/v1/nfse/$CHAVE/cancel -H "Authorization: Bearer $ADM
 Onde o município não deixa cancelar direto (a Sefin responde E0823), use
 `"mode": "analysis"`: vai o pedido de análise fiscal, a nota segue válida e o worker a marca
 como cancelada quando o município deferir. O E0840 ("já há evento vinculado") nunca é lido
-como "cancelada": o Kang Fiscal consulta os eventos da nota antes de decidir.
+como "cancelada": o NotaLivre consulta os eventos da nota antes de decidir.
 
 ### Testar o seu certificado A1
 
 ```bash
-KANG_PFX_PASSWORD='senha-do-a1' docker run --rm -e KANG_PFX_PASSWORD -v $PWD/a1.pfx:/a1.pfx:ro \
-  alfredokang/kang-fiscal sefaz-status --pfx /a1.pfx --uf SP
+NOTALIVRE_PFX_PASSWORD='senha-do-a1' docker run --rm -e NOTALIVRE_PFX_PASSWORD -v $PWD/a1.pfx:/a1.pfx:ro \
+  alfredokang/notalivre sefaz-status --pfx /a1.pfx --uf SP
 # SEFAZ: 107 — Serviço em Operação
 ```
 
@@ -265,9 +265,9 @@ As alíquotas de IBS e CBS ficam numa tabela por vigência (`/v1/admin/tax-rates
 
 ```go
 import (
-    "github.com/alfredokang/kang-fiscal/pkg/accesskey"
-    "github.com/alfredokang/kang-fiscal/pkg/decimal"
-    "github.com/alfredokang/kang-fiscal/pkg/document"
+    "github.com/alfredokang/app-notalivre-backend/pkg/accesskey"
+    "github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+    "github.com/alfredokang/app-notalivre-backend/pkg/document"
 )
 
 cnpj, _ := document.ParseCNPJ("12.ABC.345/01DE-35") // CNPJ alfanumérico (jul/2026)
@@ -294,14 +294,14 @@ key, _ := accesskey.Build(accesskey.Parts{UFCode: 35, Issued: time.Now(),
 | `pkg/certificate` e `pkg/xmldsig` — A1 e assinatura, conferida contra NF-e reais | ✅ |
 | Módulo `certificate` — A1 cifrado por emitente | ✅ |
 | `pkg/sefaz` — cliente das 27 UFs com cadeia ICP-Brasil verificada e 528 códigos de retorno com dica | ✅ |
-| `kang-fiscal sefaz-status` — testa o seu A1 contra a SEFAZ | ✅ |
+| `notalivre sefaz-status` — testa o seu A1 contra a SEFAZ | ✅ |
 | `pkg/nfe` — leiaute 4.00 com os tributos atuais e IBS/CBS/IS na mesma nota, validado contra o XSD oficial | ✅ |
 | Motor tributário (`pkg/tax` + módulo `taxrule`): perfis, alíquotas por vigência e simulação de tributos no carrinho | ✅ |
 | Numeração sem buraco nem repetição | ✅ |
 | `POST /v1/nfe` — emissão da NF-e com idempotência e consulta pela chave quando a SEFAZ não responde | ✅ |
 | Cancelamento e carta de correção (`POST /v1/nfe/{chave}/cancel` e `/correction`) | ✅ |
 | DANFE em PDF (`GET /v1/nfe/{chave}/danfe`), sem dependência | ✅ |
-| Inutilização manual (`POST /v1/nfe/void-range`) e automática (`kang-fiscal worker`) | ✅ |
+| Inutilização manual (`POST /v1/nfe/void-range`) e automática (`notalivre worker`) | ✅ |
 | Credenciais por tenant (`kf_...`) com escopos e limite por minuto | ✅ |
 | NFC-e (modelo 65) com QR Code v3 e DANFCE em bobina de 80 mm | ✅ |
 | Contingência SVC automática da NF-e (e a nota incerta nunca vira duas) | ✅ |
@@ -322,7 +322,7 @@ de desenvolvimento (Apple Silicon, Postgres no Docker local), uma instância só
 
 | Cenário | Vazão | Latência (p50 / p99) |
 |---|---|---|
-| SEFAZ instantânea — o teto do próprio Kang Fiscal | ~250 a 440 notas/s | 0,2 s / 0,5 s |
+| SEFAZ instantânea — o teto do próprio NotaLivre | ~250 a 440 notas/s | 0,2 s / 0,5 s |
 | SEFAZ realista (200 a 800 ms por nota), 200 clientes simultâneos | ~190 a 330 notas/s | 0,6 s / 1,0 s |
 | Caos: 10% das respostas da SEFAZ se perdem e 5% das vendas são reenviadas ao mesmo tempo | ~170 a 260 notas/s | 0,6 s / 1,5 s |
 
@@ -333,13 +333,13 @@ caixa.
 
 ## Documentação da API
 
-Com o Kang Fiscal rodando, abra `http://localhost:8080/docs`. A especificação está em
+Com o NotaLivre rodando, abra `http://localhost:8080/docs`. A especificação está em
 `/openapi.yaml` (e em `shared/openapi/openapi.yaml`): dá para gerar cliente em qualquer
 linguagem com o openapi-generator.
 
 ## Arquitetura
 
-O Kang Fiscal é um **monolito modular** em Go: um binário, com fronteiras de microsserviço
+O NotaLivre é um **monolito modular** em Go: um binário, com fronteiras de microsserviço
 entre os módulos, vigiadas por testes que quebram o build. As regras estão na
 [Constituição](CONSTITUTION.md), e quem for contribuir deve começar por ela.
 
@@ -369,7 +369,7 @@ segurança? **Não abra issue pública** — veja o [SECURITY.md](SECURITY.md).
 
 ## Licença e créditos
 
-O Kang Fiscal é distribuído sob a [Licença Apache 2.0](LICENSE): pode usar, modificar e
+O NotaLivre é distribuído sob a [Licença Apache 2.0](LICENSE): pode usar, modificar e
 vender, inclusive em produto fechado, desde que mantenha o aviso de copyright e o
 [NOTICE](NOTICE). Copyright 2026 Alfredo Kang.
 
@@ -392,7 +392,7 @@ Projetos com licença LGPL/GPL (como o sped-da e a BrazilFiscalReport) foram só
 nunca copiados. A lista completa, com o que cada um ensinou, está em
 [docs/01-referencias.md](docs/01-referencias.md).
 
-> **Aviso.** O Kang Fiscal é uma ferramenta, fornecida "como está", sem garantia (seções 7 e
+> **Aviso.** O NotaLivre é uma ferramenta, fornecida "como está", sem garantia (seções 7 e
 > 8 da licença). A responsabilidade pela emissão, pelo enquadramento tributário e pelas
 > alíquotas usadas é do emitente e do contador dele. Teste sempre em homologação antes de
 > emitir em produção.

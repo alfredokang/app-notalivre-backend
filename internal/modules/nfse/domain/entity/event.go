@@ -13,7 +13,7 @@ const (
 	EventNotSent    EventStatus = "not_sent"   // certificado recusado: nada foi processado
 )
 
-// Tipos de evento que o Kang Fiscal pede.
+// Tipos de evento que o NotaLivre pede.
 const (
 	KindCancel   = "101101"
 	KindAnalysis = "101103"

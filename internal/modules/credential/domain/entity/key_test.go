@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/domain/entity"
 )
 
 func TestCredencial(t *testing.T) {

@@ -6,11 +6,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/sefaz"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
-	"github.com/alfredokang/kang-fiscal/shared/config"
-	"github.com/alfredokang/kang-fiscal/shared/server"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/sefaz"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/shared/config"
+	"github.com/alfredokang/app-notalivre-backend/shared/server"
 )
 
 const supplierKey = "35261199888777000166550010000000101000000105"
@@ -61,7 +61,7 @@ func TestRecebimentoDeNotas(t *testing.T) {
 	if rec.Code != http.StatusOK || sync["received"].(float64) != 2 {
 		t.Fatalf("sincronização: %d %v", rec.Code, sync)
 	}
-	// Consultar de novo dentro da hora seria bloqueio na SEFAZ: o Kang Fiscal recusa antes.
+	// Consultar de novo dentro da hora seria bloqueio na SEFAZ: o NotaLivre recusa antes.
 	if rec, out := do(t, h, http.MethodPost, "/v1/dfe/sync?issuer_id="+issuerID, adminToken, nil); rec.Code != http.StatusTooManyRequests || an.calls.Load() != 1 {
 		t.Errorf("segunda consulta na mesma hora: %d %v, chamadas=%d", rec.Code, out, an.calls.Load())
 	}

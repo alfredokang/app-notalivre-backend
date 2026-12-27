@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/danfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/danfe"
 )
 
 // pdfToText usa o pdftotext (poppler), quando instalado, para conferir que o PDF abre num
@@ -43,8 +43,8 @@ func TestDANFEDeNotaReal(t *testing.T) {
 	if !bytes.HasPrefix(pdf, []byte("%PDF-1.4")) || !bytes.HasSuffix(bytes.TrimSpace(pdf), []byte("%%EOF")) {
 		t.Fatalf("não é um PDF: %.40q", pdf)
 	}
-	if err := os.WriteFile(filepath.Join(os.TempDir(), "kang-fiscal-danfe-teste.pdf"), pdf, 0o600); err == nil {
-		t.Logf("DANFE gerado em %s", filepath.Join(os.TempDir(), "kang-fiscal-danfe-teste.pdf"))
+	if err := os.WriteFile(filepath.Join(os.TempDir(), "notalivre-danfe-teste.pdf"), pdf, 0o600); err == nil {
+		t.Logf("DANFE gerado em %s", filepath.Join(os.TempDir(), "notalivre-danfe-teste.pdf"))
 	}
 	if text := pdfToText(t, pdf); text != "" {
 		for _, want := range []string{"DANFE", "4318 0906 9293 8300 0163 5500 1000 0000 2610 0001 0301", "CHAVE DE ACESSO", "PROTOCOLO DE AUTORIZAÇÃO"} {

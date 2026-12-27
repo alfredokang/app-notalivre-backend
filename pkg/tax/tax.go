@@ -14,8 +14,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
 )
 
 // Dec é o número de ponto fixo.

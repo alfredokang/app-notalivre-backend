@@ -106,7 +106,7 @@ func NewCancellation(c Cancellation) (*PedRegEvento, error) {
 		inf.E101101 = body
 	}
 	if inf.VerAplic == "" {
-		inf.VerAplic = "kang-fiscal"
+		inf.VerAplic = "notalivre"
 	}
 	switch doc := strings.ToUpper(c.Author); len(doc) {
 	case 14:

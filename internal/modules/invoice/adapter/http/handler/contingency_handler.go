@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
 )
 
 type contingencyRequest struct {

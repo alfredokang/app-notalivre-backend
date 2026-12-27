@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
 )
 
 func TestAdminToken(t *testing.T) {

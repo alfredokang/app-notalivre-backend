@@ -8,9 +8,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/domain"
-	"github.com/alfredokang/kang-fiscal/internal/modules/credential/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/credential/domain/entity"
 )
 
 // CredentialService é a fachada do módulo.

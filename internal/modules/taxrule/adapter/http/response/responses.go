@@ -4,8 +4,8 @@ package response
 import (
 	"time"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/taxrule/adapter/http/request"
-	"github.com/alfredokang/kang-fiscal/pkg/decimal"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/taxrule/adapter/http/request"
+	"github.com/alfredokang/app-notalivre-backend/pkg/decimal"
 )
 
 // Profile é um perfil tributário.

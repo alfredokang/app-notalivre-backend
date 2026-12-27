@@ -1,4 +1,4 @@
-# Kang Fiscal
+# NotaLivre
 
 **Emissor gratuito e open source de NF-e, NFC-e e NFS-e, pronto para a reforma tributária (IBS, CBS e IS)
 e para os tributos atuais.**
@@ -26,26 +26,26 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_USER: kangfiscal
+      POSTGRES_USER: notalivre
       POSTGRES_PASSWORD: troque-esta-senha
-      POSTGRES_DB: kangfiscal
+      POSTGRES_DB: notalivre
       TZ: UTC
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kangfiscal"]
+      test: ["CMD-SHELL", "pg_isready -U notalivre"]
       interval: 5s
       retries: 10
 
   migrate:
-    image: alfredokang/kang-fiscal:latest
+    image: alfredokang/notalivre:latest
     command: ["migrate"]
     env_file: .env
     depends_on:
       postgres: { condition: service_healthy }
 
   api:
-    image: alfredokang/kang-fiscal:latest
+    image: alfredokang/notalivre:latest
     command: ["api"]
     env_file: .env
     ports: ["8080:8080"]
@@ -55,7 +55,7 @@ services:
 
   # Inutiliza números sem nota, transmite as NFC-e offline e resolve as notas sem resposta.
   worker:
-    image: alfredokang/kang-fiscal:latest
+    image: alfredokang/notalivre:latest
     command: ["worker"]
     env_file: .env
     depends_on:
@@ -70,9 +70,9 @@ E um `.env` ao lado:
 
 ```bash
 POSTGRES_HOST=postgres
-POSTGRES_USER=kangfiscal
+POSTGRES_USER=notalivre
 POSTGRES_PASSWORD=troque-esta-senha
-POSTGRES_DB=kangfiscal
+POSTGRES_DB=notalivre
 # Gere cada um com: openssl rand -base64 32
 ADMIN_TOKEN=
 SECRETS_ENCRYPTION_KEY=
@@ -97,11 +97,11 @@ Abra **http://localhost:8080/docs**: lá está a API inteira, com exemplos.
 Para testar o certificado contra a SEFAZ antes de tudo:
 
 ```bash
-KANG_PFX_PASSWORD='senha-do-a1' docker run --rm -e KANG_PFX_PASSWORD \
-  -v $PWD/a1.pfx:/a1.pfx:ro alfredokang/kang-fiscal sefaz-status --pfx /a1.pfx --uf SP
+NOTALIVRE_PFX_PASSWORD='senha-do-a1' docker run --rm -e NOTALIVRE_PFX_PASSWORD \
+  -v $PWD/a1.pfx:/a1.pfx:ro alfredokang/notalivre sefaz-status --pfx /a1.pfx --uf SP
 ```
 
 ## Código e licença
 
-Código em [github.com/alfredokang/kang-fiscal](https://github.com/alfredokang/kang-fiscal).
+Código em [github.com/alfredokang/app-notalivre-backend](https://github.com/alfredokang/app-notalivre-backend).
 Apache-2.0: uso comercial liberado.

@@ -4,12 +4,12 @@ import (
 	"context"
 	"encoding/base64"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/dto"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/application/mapper"
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain"
-	vo "github.com/alfredokang/kang-fiscal/internal/modules/certificate/domain/valueobject"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/dto"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/mapper"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain"
+	vo "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/domain/valueobject"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
 )
 
 // Get devolve os dados públicos do certificado ativo.

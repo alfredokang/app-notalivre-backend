@@ -2,7 +2,7 @@
 # O modelo de variáveis das stacks preenchido.
 deploy/*.env
 /server
-/kang-fiscal
+/notalivre
 *.pfx
 *.p12
 *.pem

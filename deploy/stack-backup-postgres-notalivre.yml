@@ -1,18 +1,18 @@
 version: "3.8"
 
-# ⚠️ Criar no Portainer com o nome de stack: backup_kangfiscal
+# ⚠️ Criar no Portainer com o nome de stack: backup_notalivre
 #    Passo a passo, restauração e cópia fora do servidor: docs/03-deploy-swarm.md
 #
 # Um pg_dump completo por dia, conferido e guardado com rodízio — 7 diários, 5 semanais
-# (domingo), 12 mensais (dia 1). Os arquivos ficam em /root/backups/kangfiscal NO
+# (domingo), 12 mensais (dia 1). Os arquivos ficam em /root/backups/notalivre NO
 # SERVIDOR, fora do volume do banco: apagar o volume ou a stack do Postgres não leva o
 # backup junto.
 #
 # Antes do primeiro deploy, no nó manager:
-#    mkdir -p /root/backups/kangfiscal
+#    mkdir -p /root/backups/notalivre
 #
 # POSTGRES_PASSWORD vem das "Environment variables" da stack no Portainer: a senha do
-# usuário kangfiscal, a MESMA da stack kangfiscal. Num Postgres compartilhado (o da Minas
+# usuário notalivre, a MESMA da stack notalivre. Num Postgres compartilhado (o da Minas
 # Café), NÃO é a senha do usuário da loja; ponha também
 # POSTGRES_HOST=postgres_minascafe_postgres.
 #
@@ -25,11 +25,11 @@ services:
     image: postgres:18-alpine
     environment:
       # No Postgres da Minas Café: POSTGRES_HOST=postgres_minascafe_postgres. O dump é só do
-      # banco kangfiscal; o da loja continua com o backup_minascafe.
-      PGHOST: ${POSTGRES_HOST:-postgres_kangfiscal_postgres}
+      # banco notalivre; o da loja continua com o backup_minascafe.
+      PGHOST: ${POSTGRES_HOST:-postgres_notalivre_postgres}
       PGPORT: "5432"
-      PGDATABASE: ${POSTGRES_DB:-kangfiscal}
-      PGUSER: ${POSTGRES_USER:-kangfiscal}
+      PGDATABASE: ${POSTGRES_DB:-notalivre}
+      PGUSER: ${POSTGRES_USER:-notalivre}
       PGPASSWORD: ${POSTGRES_PASSWORD}
       # A hora do backup, em UTC: 06 = 03h de Brasília.
       BACKUP_HOUR_UTC: "06"
@@ -43,7 +43,7 @@ services:
 
         backup() {
           dia=$$(date -u +%Y-%m-%d)
-          alvo="$$DIR/diario/kangfiscal-$$dia.dump"
+          alvo="$$DIR/diario/notalivre-$$dia.dump"
           [ -f "$$alvo" ] && return 0
           echo "$$(date -u) backup: começando $$alvo"
           # -Fc: formato do pg_restore, compactado. Grava num .tmp e só renomeia depois de
@@ -73,7 +73,7 @@ services:
         done
     volumes:
       - type: bind
-        source: /root/backups/kangfiscal
+        source: /root/backups/notalivre
         target: /backups
     networks:
       - network_public

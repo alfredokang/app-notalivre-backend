@@ -4,7 +4,7 @@ package http
 import (
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/certificate/adapter/http/handler"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/adapter/http/handler"
 )
 
 // RegisterAdminRoutes pendura o certificado abaixo do emitente. PUT, e não POST: cada

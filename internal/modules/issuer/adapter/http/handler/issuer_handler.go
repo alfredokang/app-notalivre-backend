@@ -7,16 +7,16 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/adapter/http/mapper"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/adapter/http/request"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/adapter/http/response"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/command"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/port/input"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/application/query"
-	"github.com/alfredokang/kang-fiscal/internal/modules/issuer/domain"
-	"github.com/alfredokang/kang-fiscal/shared/helpers"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
-	"github.com/alfredokang/kang-fiscal/shared/pagination"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/adapter/http/mapper"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/adapter/http/request"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/adapter/http/response"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/command"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/port/input"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/application/query"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/issuer/domain"
+	"github.com/alfredokang/app-notalivre-backend/shared/helpers"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
+	"github.com/alfredokang/app-notalivre-backend/shared/pagination"
 )
 
 // IssuerHandler atende as rotas do emitente.

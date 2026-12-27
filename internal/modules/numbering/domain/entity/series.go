@@ -2,7 +2,7 @@
 package entity
 
 import (
-	"github.com/alfredokang/kang-fiscal/internal/modules/numbering/domain"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/numbering/domain"
 )
 
 // MaxNumber é o maior nNF do leiaute.

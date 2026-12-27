@@ -7,13 +7,13 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/application/port/output"
-	"github.com/alfredokang/kang-fiscal/internal/modules/invoice/domain/entity"
-	"github.com/alfredokang/kang-fiscal/pkg/accesskey"
-	"github.com/alfredokang/kang-fiscal/pkg/certificate"
-	"github.com/alfredokang/kang-fiscal/pkg/nfce"
-	"github.com/alfredokang/kang-fiscal/pkg/nfe"
-	"github.com/alfredokang/kang-fiscal/pkg/xmldsig"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/application/port/output"
+	"github.com/alfredokang/app-notalivre-backend/internal/modules/invoice/domain/entity"
+	"github.com/alfredokang/app-notalivre-backend/pkg/accesskey"
+	"github.com/alfredokang/app-notalivre-backend/pkg/certificate"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfce"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfe"
+	"github.com/alfredokang/app-notalivre-backend/pkg/xmldsig"
 )
 
 // OfflineJustification é o xJust das NFC-e em contingência offline.
@@ -161,7 +161,7 @@ func (s *InvoiceService) settleSuperseded(ctx context.Context, online *entity.In
 			return err
 		}
 		ev, err := nfe.NewSubstitution(party, online.Protocol, "Venda coberta por NFC-e emitida em contingencia offline",
-			replacement.AccessKey, "kang-fiscal")
+			replacement.AccessKey, "notalivre")
 		if err != nil {
 			return err
 		}

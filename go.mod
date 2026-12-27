@@ -1,4 +1,4 @@
-module github.com/alfredokang/kang-fiscal
+module github.com/alfredokang/app-notalivre-backend
 
 go 1.26.0
 

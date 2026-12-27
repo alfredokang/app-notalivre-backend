@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	credusecase "github.com/alfredokang/kang-fiscal/internal/modules/credential/application/usecase"
-	"github.com/alfredokang/kang-fiscal/shared/middleware"
+	credusecase "github.com/alfredokang/app-notalivre-backend/internal/modules/credential/application/usecase"
+	"github.com/alfredokang/app-notalivre-backend/shared/middleware"
 )
 
 // scopeFor é a tabela única de escopos das rotas de tenant. Rota que não aparece aqui

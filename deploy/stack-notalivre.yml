@@ -1,12 +1,12 @@
 version: "3.8"
 
-# ⚠️ Criar no Portainer com o nome de stack: kangfiscal
-#    O banco: a stack postgres_kangfiscal (deploy/stack-postgres-kangfiscal.yml) OU um
+# ⚠️ Criar no Portainer com o nome de stack: notalivre
+#    O banco: a stack postgres_notalivre (deploy/stack-postgres-notalivre.yml) OU um
 #    Postgres 18 que já existe, com banco e usuário próprios (POSTGRES_HOST). Passo a
 #    passo: docs/03-deploy-swarm.md
 #
 # Os valores vêm das "Environment variables" da stack no Portainer: o botão "Load
-# variables from .env file" aceita o deploy/kangfiscal.env.example preenchido. O Swarm
+# variables from .env file" aceita o deploy/notalivre.env.example preenchido. O Swarm
 # não lê `env_file` no editor web do Portainer, por isso cada variável aparece abaixo.
 
 x-app-env: &app-env
@@ -15,11 +15,11 @@ x-app-env: &app-env
 
   # Nome do serviço = <stack>_<serviço>. A porta é a INTERNA, não a publicada. No Postgres
   # da Minas Café: POSTGRES_HOST=postgres_minascafe_postgres.
-  POSTGRES_HOST: ${POSTGRES_HOST:-postgres_kangfiscal_postgres}
+  POSTGRES_HOST: ${POSTGRES_HOST:-postgres_notalivre_postgres}
   POSTGRES_PORT: "5432"
-  POSTGRES_USER: ${POSTGRES_USER:-kangfiscal}
+  POSTGRES_USER: ${POSTGRES_USER:-notalivre}
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-  POSTGRES_DB: ${POSTGRES_DB:-kangfiscal}
+  POSTGRES_DB: ${POSTGRES_DB:-notalivre}
   POSTGRES_SSL_MODE: disable
   # Conexões por processo. Num Postgres compartilhado, 10 (veja docs/03-deploy-swarm.md).
   POSTGRES_MAX_CONNS: ${POSTGRES_MAX_CONNS:-20}
@@ -46,7 +46,7 @@ services:
   api:
     # `latest` + "Re-pull image" no Portainer é o fluxo do dia a dia. Para fixar uma versão
     # (ou voltar a uma anterior), defina IMAGE_TAG com o SHA impresso pelo `make publish`.
-    image: alfredokang/kang-fiscal:${IMAGE_TAG:-latest}
+    image: alfredokang/notalivre:${IMAGE_TAG:-latest}
     command: ["api"]
     environment: *app-env
     networks:
@@ -80,13 +80,13 @@ services:
           memory: 128M
       labels:
         - "traefik.enable=true"
-        - "traefik.http.routers.kangfiscal-api.rule=Host(`${API_DOMAIN}`)"
-        - "traefik.http.routers.kangfiscal-api.entrypoints=websecure"
-        - "traefik.http.routers.kangfiscal-api.tls.certresolver=letsencryptresolver"
-        - "traefik.http.services.kangfiscal-api.loadbalancer.server.port=8080"
+        - "traefik.http.routers.notalivre-api.rule=Host(`${API_DOMAIN}`)"
+        - "traefik.http.routers.notalivre-api.entrypoints=websecure"
+        - "traefik.http.routers.notalivre-api.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.notalivre-api.loadbalancer.server.port=8080"
 
   worker:
-    image: alfredokang/kang-fiscal:${IMAGE_TAG:-latest}
+    image: alfredokang/notalivre:${IMAGE_TAG:-latest}
     command: ["worker"]
     environment: *app-env
     # O HEALTHCHECK da imagem consulta a porta HTTP da API. O worker não escuta nela, e
@@ -109,7 +109,7 @@ services:
           memory: 256M
 
   migrate:
-    image: alfredokang/kang-fiscal:${IMAGE_TAG:-latest}
+    image: alfredokang/notalivre:${IMAGE_TAG:-latest}
     command: ["migrate"]
     environment: *app-env
     healthcheck:

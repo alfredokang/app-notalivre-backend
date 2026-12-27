@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alfredokang/kang-fiscal/pkg/nfse"
+	"github.com/alfredokang/app-notalivre-backend/pkg/nfse"
 )
 
 const key = "35503082211222333000181000000000004226115678901234"
