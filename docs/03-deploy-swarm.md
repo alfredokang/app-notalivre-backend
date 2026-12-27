@@ -103,7 +103,7 @@ O `migrate` cria as tabelas e termina (fica `complete`). A API e o worker sobem 
 Se a API subir antes do migrate terminar e cair, o Swarm a reinicia sozinho.
 
 **Para criar as tabelas à mão** (DataGrip, psql) antes do primeiro deploy, rode o
-[docs/migrations.sql](sql/migrations.sql) conectado **como o usuário `notalivre`**, no banco
+[docs/sql/migrations.sql](sql/migrations.sql) conectado **como o usuário `notalivre`**, no banco
 `notalivre`. Conectado como superusuário, as tabelas ficariam com outro dono e a API não
 conseguiria usá-las. O arquivo registra cada migration em `schema_migrations`, então o
 `migrate` da stack encontra tudo aplicado e não refaz nada. Para conferir:

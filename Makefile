@@ -37,7 +37,7 @@ fmt: ## Formata o código
 migrate: ## Aplica as migrations pendentes
 	go run . migrate
 
-migrations-sql: ## Gera docs/migrations.sql (as migrations num arquivo só, para aplicar à mão)
+migrations-sql: ## Gera docs/sql/migrations.sql (as migrations num arquivo só, para aplicar à mão)
 	./scripts/migrations-sql.sh
 
 docker-up: ## Sobe só o Postgres

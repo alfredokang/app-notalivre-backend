@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gera docs/migrations.sql: todas as migrations num arquivo só, para aplicar à mão (DataGrip,
+# Gera docs/sql/migrations.sql: todas as migrations num arquivo só, para aplicar à mão (DataGrip,
 # psql) num banco novo. A ordem dos módulos é a de moduleMigrationPaths em
 # cmd/api/migrate.go, e cada arquivo é registrado em schema_migrations, como o `migrate`
 # faz: o serviço migrate da stack, rodando depois, encontra tudo aplicado e não refaz nada.
@@ -8,7 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-out=docs/migrations.sql
+out=docs/sql/migrations.sql
+mkdir -p docs/sql
 paths=$(grep -o '"internal/modules/[a-z]*/infrastructure/persistence/postgres/migrations"' cmd/api/migrate.go | tr -d '"')
 if [ -z "$paths" ]; then
 	echo "nenhum caminho de migration encontrado em cmd/api/migrate.go" >&2

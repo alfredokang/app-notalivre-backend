@@ -8,14 +8,14 @@ import (
 	"testing"
 )
 
-// docs/migrations.sql é a versão "à mão" das migrations (DataGrip, psql). Desatualizada, ela
+// docs/sql/migrations.sql é a versão "à mão" das migrations (DataGrip, psql). Desatualizada, ela
 // cria um banco sem a última tabela e registra em schema_migrations só parte do que existe.
 // Este teste quebra o build quando uma migration nova não foi levada para lá.
 func TestDocsMigrationsSQLAtualizado(t *testing.T) {
 	const root = "../.."
-	doc, err := os.ReadFile(filepath.Join(root, "docs", "migrations.sql"))
+	doc, err := os.ReadFile(filepath.Join(root, "docs", "sql", "migrations.sql"))
 	if err != nil {
-		t.Fatalf("docs/migrations.sql não encontrado: rode `make migrations-sql` (%v)", err)
+		t.Fatalf("docs/sql/migrations.sql não encontrado: rode `make migrations-sql` (%v)", err)
 	}
 	content := string(doc)
 
@@ -35,16 +35,16 @@ func TestDocsMigrationsSQLAtualizado(t *testing.T) {
 			}
 			at := strings.Index(content, string(body))
 			if at < 0 {
-				t.Fatalf("docs/migrations.sql não tem a versão atual de %s/%s: rode `make migrations-sql`", module, name)
+				t.Fatalf("docs/sql/migrations.sql não tem a versão atual de %s/%s: rode `make migrations-sql`", module, name)
 			}
 			// A ordem importa: o arquivo à mão tem de aplicar na mesma ordem do migrate.
 			if at < last {
-				t.Fatalf("docs/migrations.sql está fora da ordem de moduleMigrationPaths em %s/%s: rode `make migrations-sql`", module, name)
+				t.Fatalf("docs/sql/migrations.sql está fora da ordem de moduleMigrationPaths em %s/%s: rode `make migrations-sql`", module, name)
 			}
 			last = at
 			insert := "INSERT INTO schema_migrations (module, filename) VALUES ('" + module + "', '" + name + "');"
 			if !strings.Contains(content, insert) {
-				t.Fatalf("docs/migrations.sql não registra %s/%s em schema_migrations: rode `make migrations-sql`", module, name)
+				t.Fatalf("docs/sql/migrations.sql não registra %s/%s em schema_migrations: rode `make migrations-sql`", module, name)
 			}
 		}
 	}
