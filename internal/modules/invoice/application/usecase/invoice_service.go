@@ -174,7 +174,8 @@ func (s *InvoiceService) computeTaxes(ctx context.Context, tenantID string, d se
 	}
 	profiles := map[string]tax.Profile{}
 	out := make([]tax.Result, len(d.Lines))
-	tctx := tax.Context{Simples: issuer.CRT != 3, Interstate: service.Interstate(d, issuer)}
+	// CSOSN só com CRT 1 e 4: o CRT 2 (sublimite excedido) usa CST, ou é a rejeição 591.
+	tctx := tax.Context{Simples: tax.UsesCSOSN(issuer.CRT), Interstate: service.Interstate(d, issuer)}
 	for i, l := range d.Lines {
 		p, ok := profiles[l.Profile]
 		if !ok {
@@ -184,7 +185,8 @@ func (s *InvoiceService) computeTaxes(ctx context.Context, tenantID string, d se
 			profiles[l.Profile] = p
 		}
 		res, err := tax.Compute(tax.Item{Origin: l.Origin, Quantity: l.Quantity, UnitPrice: l.UnitPrice,
-			Discount: l.Discount, Freight: l.Freight, Insurance: l.Insurance, Other: l.Other}, p, rates, tctx)
+			Discount: l.Discount, Freight: l.Freight, Insurance: l.Insurance, Other: l.Other,
+			SelectiveQuantity: l.SelectiveQuantity, MonophasicQuantity: l.MonophasicQuantity}, p, rates, tctx)
 		if err != nil {
 			return nil, fmt.Errorf("item %d: %w", i+1, err)
 		}

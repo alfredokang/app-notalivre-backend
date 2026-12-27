@@ -15,4 +15,8 @@ var (
 	// um número inventado — as alíquotas definitivas da reforma ainda não foram fixadas
 	// (Constituição, Art. 12).
 	ErrNoRate = errors.New("não há alíquota de IBS/CBS cadastrada para esta data e local")
+	// ErrNoPhase: não há fase da transição cadastrada para a data. Sem ela o motor não sabe
+	// se PIS e COFINS ainda existem nem quanto do ICMS vale.
+	ErrNoPhase      = errors.New("não há fase da transição tributária cadastrada para esta data")
+	ErrPhaseOverlap = errors.New("já existe fase da transição vigente neste período")
 )

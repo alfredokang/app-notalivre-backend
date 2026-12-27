@@ -18,12 +18,13 @@ import (
 type TaxRuleService struct {
 	profiles output.ProfileRepository
 	rates    output.RateRepository
+	phases   output.PhaseRepository
 	now      func() time.Time
 }
 
 // NewTaxRuleService monta o serviço.
-func NewTaxRuleService(p output.ProfileRepository, r output.RateRepository) *TaxRuleService {
-	return &TaxRuleService{profiles: p, rates: r, now: func() time.Time { return time.Now().UTC() }}
+func NewTaxRuleService(p output.ProfileRepository, r output.RateRepository, ph output.PhaseRepository) *TaxRuleService {
+	return &TaxRuleService{profiles: p, rates: r, phases: ph, now: func() time.Time { return time.Now().UTC() }}
 }
 
 // SaveProfile cria ou substitui um perfil.
@@ -62,13 +63,33 @@ func (s *TaxRuleService) ListRates(ctx context.Context, page pagination.Params) 
 	return s.rates.List(ctx, page)
 }
 
-// ResolveRates devolve as alíquotas de IBS/CBS vigentes na data e no local.
+// AddPhase cadastra uma fase da transição com vigência.
+func (s *TaxRuleService) AddPhase(ctx context.Context, from time.Time, to *time.Time, icmsReduction decimal.Fixed,
+	pisCofinsExtinct, selectiveTax bool, source string) (*entity.Phase, error) {
+	p, err := entity.NewPhase(from, to, icmsReduction, pisCofinsExtinct, selectiveTax, source)
+	if err != nil {
+		return nil, err
+	}
+	return p, s.phases.Add(ctx, p)
+}
+
+// ListPhases lista as fases da transição.
+func (s *TaxRuleService) ListPhases(ctx context.Context, page pagination.Params) ([]*entity.Phase, int64, error) {
+	return s.phases.List(ctx, page)
+}
+
+// ResolveRates devolve as alíquotas de IBS/CBS vigentes na data e no local, com a fase da
+// transição que vale nessa data.
 func (s *TaxRuleService) ResolveRates(ctx context.Context, date time.Time, uf, city string) (tax.Rates, error) {
 	candidates, err := s.rates.Candidates(ctx, date, uf, city)
 	if err != nil {
 		return tax.Rates{}, err
 	}
-	return entity.Resolve(candidates, date, uf, city)
+	phases, err := s.phases.At(ctx, date)
+	if err != nil {
+		return tax.Rates{}, err
+	}
+	return entity.Resolve(candidates, phases, date, uf, city)
 }
 
 // SimulationItem é um item a simular.

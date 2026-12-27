@@ -116,6 +116,50 @@ func (h *TaxRuleHandler) ListRates(w http.ResponseWriter, r *http.Request) {
 	helpers.WriteJSON(w, http.StatusOK, pagination.NewPage(out, page, total))
 }
 
+// AddPhase atende POST /v1/admin/tax-phases.
+func (h *TaxRuleHandler) AddPhase(w http.ResponseWriter, r *http.Request) {
+	var body request.PhaseRequest
+	if err := helpers.DecodeJSON(r, &body); err != nil {
+		helpers.WriteError(w, http.StatusBadRequest, "corpo inválido: "+err.Error(), "INVALID_BODY")
+		return
+	}
+	from, err := time.Parse("2006-01-02", body.ValidFrom)
+	if err != nil {
+		helpers.WriteError(w, http.StatusUnprocessableEntity, "valid_from: use AAAA-MM-DD", "VALIDATION")
+		return
+	}
+	var to *time.Time
+	if body.ValidTo != "" {
+		t, err := time.Parse("2006-01-02", body.ValidTo)
+		if err != nil {
+			helpers.WriteError(w, http.StatusUnprocessableEntity, "valid_to: use AAAA-MM-DD", "VALIDATION")
+			return
+		}
+		to = &t
+	}
+	p, err := h.svc.AddPhase(r.Context(), from, to, body.ICMSReduction, body.PISCOFINSExtinct, body.SelectiveTax, body.Source)
+	if err != nil {
+		writeDomainError(w, r, err)
+		return
+	}
+	helpers.WriteJSON(w, http.StatusCreated, toPhaseResponse(p))
+}
+
+// ListPhases atende GET /v1/admin/tax-phases.
+func (h *TaxRuleHandler) ListPhases(w http.ResponseWriter, r *http.Request) {
+	page := pagination.Parse(r, "valid_from")
+	items, total, err := h.svc.ListPhases(r.Context(), page)
+	if err != nil {
+		writeDomainError(w, r, err)
+		return
+	}
+	out := make([]response.Phase, 0, len(items))
+	for _, it := range items {
+		out = append(out, toPhaseResponse(it))
+	}
+	helpers.WriteJSON(w, http.StatusOK, pagination.NewPage(out, page, total))
+}
+
 // Simulate atende POST /v1/admin/tax/simulate.
 func (h *TaxRuleHandler) Simulate(w http.ResponseWriter, r *http.Request) {
 	var body request.SimulateRequest
@@ -137,7 +181,8 @@ func (h *TaxRuleHandler) Simulate(w http.ResponseWriter, r *http.Request) {
 	for _, it := range body.Items {
 		q.Items = append(q.Items, usecase.SimulationItem{ProfileCode: it.Profile, Item: tax.Item{
 			Origin: it.Origin, Quantity: it.Quantity, UnitPrice: it.UnitPrice, Discount: money(it.Discount),
-			Freight: money(it.Freight), Insurance: money(it.Insurance), Other: money(it.Other)}})
+			Freight: money(it.Freight), Insurance: money(it.Insurance), Other: money(it.Other),
+			SelectiveQuantity: it.SelectiveQuantity, MonophasicQuantity: it.MonophasicQuantity}})
 	}
 	res, err := h.svc.Simulate(r.Context(), q)
 	if err != nil {
@@ -161,12 +206,16 @@ func writeDomainError(w http.ResponseWriter, r *http.Request, err error) {
 		helpers.WriteError(w, http.StatusNotFound, err.Error(), "TAX_PROFILE_NOT_FOUND")
 	case errors.Is(err, domain.ErrRateOverlap):
 		helpers.WriteError(w, http.StatusConflict, err.Error(), "TAX_RATE_OVERLAP")
+	case errors.Is(err, domain.ErrPhaseOverlap):
+		helpers.WriteError(w, http.StatusConflict, err.Error(), "TAX_PHASE_OVERLAP")
 	case errors.Is(err, domain.ErrNoRate):
 		helpers.WriteError(w, http.StatusUnprocessableEntity, err.Error(), "TAX_RATE_MISSING")
+	case errors.Is(err, domain.ErrNoPhase):
+		helpers.WriteError(w, http.StatusUnprocessableEntity, err.Error(), "TAX_PHASE_MISSING")
 	case errors.Is(err, domain.ErrInvalidCode), errors.Is(err, domain.ErrRequiredField),
 		errors.Is(err, domain.ErrInvalidProfile), errors.Is(err, domain.ErrInvalidRate),
 		errors.Is(err, domain.ErrInvalidPeriod), errors.Is(err, tax.ErrInvalidItem),
-		errors.Is(err, tax.ErrUnsupportedCST), errors.Is(err, tax.ErrRegime):
+		errors.Is(err, tax.ErrUnsupportedCST), errors.Is(err, tax.ErrRegime), errors.Is(err, tax.ErrInvalidRule):
 		helpers.WriteError(w, http.StatusUnprocessableEntity, err.Error(), "VALIDATION")
 	default:
 		helpers.WriteInternalError(w, r, err)

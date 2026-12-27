@@ -19,6 +19,7 @@ type Rules struct {
 	COFINS                 PIS     `json:"cofins"`
 	IPI                    *IPI    `json:"ipi"`
 	IBSCBS                 *IBSCBS `json:"ibs_cbs"`
+	IS                     *IS     `json:"is"`
 	ExcludeICMSFromPISBase bool    `json:"exclude_icms_from_pis_base"`
 }
 
@@ -29,6 +30,8 @@ type ICMS struct {
 	BaseReduction     decimal.Fixed `json:"base_reduction"`
 	FCPRate           decimal.Fixed `json:"fcp_rate"`
 	SimplesCreditRate decimal.Fixed `json:"simples_credit_rate"`
+	// SpecificRate é a alíquota ad rem do ICMS monofásico (CST 02 e 61), em R$ por unidade.
+	SpecificRate decimal.Fixed `json:"specific_rate"`
 }
 
 // PIS é a regra do PIS ou da COFINS.
@@ -46,10 +49,51 @@ type IPI struct {
 
 // IBSCBS é a regra do IBS/CBS. As alíquotas não vêm aqui: vêm da tabela por vigência.
 type IBSCBS struct {
-	CST           string        `json:"cst"`
-	ClassTrib     string        `json:"class_trib"`
-	RateReduction decimal.Fixed `json:"rate_reduction"`
-	NoTax         bool          `json:"no_tax"`
+	CST            string          `json:"cst"`
+	ClassTrib      string          `json:"class_trib"`
+	RateReduction  decimal.Fixed   `json:"rate_reduction"`
+	DeferralRate   decimal.Fixed   `json:"deferral_rate"`
+	NoTax          bool            `json:"no_tax"`
+	Monophasic     *Monophasic     `json:"monophasic"`
+	PresumedCredit *PresumedCredit `json:"presumed_credit"`
+}
+
+// Monophasic é o IBS/CBS monofásico do combustível (CST 620), ad rem em R$ por unidade.
+type Monophasic struct {
+	IBSRate          decimal.Fixed `json:"ibs_rate"`
+	CBSRate          decimal.Fixed `json:"cbs_rate"`
+	RetentionIBSRate decimal.Fixed `json:"retention_ibs_rate"`
+	RetentionCBSRate decimal.Fixed `json:"retention_cbs_rate"`
+	ChargedBefore    bool          `json:"charged_before"`
+}
+
+// PresumedCredit é o crédito presumido da operação (cCredPres).
+type PresumedCredit struct {
+	Code       string        `json:"code"`
+	IBSRate    decimal.Fixed `json:"ibs_rate"`
+	CBSRate    decimal.Fixed `json:"cbs_rate"`
+	Suspensive bool          `json:"suspensive"`
+}
+
+// IS é a regra do Imposto Seletivo do produto: ad valorem (rate, em %) e, quando a lei
+// fixa, específica (specific_rate em R$ por unit).
+type IS struct {
+	CST          string        `json:"cst"`
+	ClassTrib    string        `json:"class_trib"`
+	Rate         decimal.Fixed `json:"rate"`
+	SpecificRate decimal.Fixed `json:"specific_rate"`
+	Unit         string        `json:"unit,omitempty"`
+	NoTax        bool          `json:"no_tax"`
+}
+
+// PhaseRequest é o POST /v1/admin/tax-phases.
+type PhaseRequest struct {
+	ValidFrom        string        `json:"valid_from"` // AAAA-MM-DD
+	ValidTo          string        `json:"valid_to"`
+	ICMSReduction    decimal.Fixed `json:"icms_reduction"`
+	PISCOFINSExtinct bool          `json:"pis_cofins_extinct"`
+	SelectiveTax     bool          `json:"selective_tax"`
+	Source           string        `json:"source"`
 }
 
 // RateRequest é o POST /v1/admin/tax-rates.
@@ -82,4 +126,8 @@ type SimulateItem struct {
 	Freight   decimal.Fixed `json:"freight"`
 	Insurance decimal.Fixed `json:"insurance"`
 	Other     decimal.Fixed `json:"other"`
+	// SelectiveQuantity é a quantidade na unidade do IS (qTrib); vazio = quantity.
+	SelectiveQuantity decimal.Fixed `json:"selective_quantity"`
+	// MonophasicQuantity é a quantidade do combustível na unidade da alíquota ad rem.
+	MonophasicQuantity decimal.Fixed `json:"monophasic_quantity"`
 }

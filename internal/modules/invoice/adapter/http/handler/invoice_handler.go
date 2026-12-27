@@ -140,7 +140,8 @@ func toDraft(b request.IssueRequest) service.Draft {
 		return &service.Address{Street: a.Street, Number: a.Number, Complement: a.Complement, District: a.District,
 			CityCode: a.CityCode, CityName: a.CityName, UF: strings.ToUpper(a.UF), ZipCode: digits(a.ZipCode), Phone: digits(a.Phone)}
 	}
-	d := service.Draft{Model: b.Model, Series: b.Series, NatOp: b.NatureOfOp, Purpose: b.Purpose, Presence: b.Presence,
+	d := service.Draft{Model: b.Model, Series: b.Series, NatOp: b.NatureOfOp, Operation: strings.ToLower(strings.TrimSpace(b.Operation)),
+		Purpose: b.Purpose, Presence: b.Presence,
 		FinalConsumer: b.FinalConsumer, AdditionalInfo: b.AdditionalInfo, FreightMode: 9,
 		Recipient: &service.Recipient{CNPJ: digitsOrUpper(b.Recipient.CNPJ), CPF: digits(b.Recipient.CPF), Name: b.Recipient.Name,
 			IE: digits(b.Recipient.IE), IEIndicator: b.Recipient.IEIndicator, Email: b.Recipient.Email}}
@@ -163,7 +164,8 @@ func toDraft(b request.IssueRequest) service.Draft {
 		d.Lines = append(d.Lines, service.Line{Code: it.Code, Description: it.Description, NCM: digits(it.NCM),
 			CEST: digits(it.CEST), GTIN: it.GTIN, Unit: it.Unit, Quantity: it.Quantity, UnitPrice: it.UnitPrice,
 			Discount: it.Discount, Freight: it.Freight, Insurance: it.Insurance, Other: it.Other,
-			Origin: it.Origin, Profile: it.TaxProfile})
+			Origin: it.Origin, Profile: it.TaxProfile, SelectiveQuantity: it.SelectiveQuantity,
+			MonophasicQuantity: it.MonophasicQuantity})
 	}
 	for _, p := range b.Payments {
 		d.Payments = append(d.Payments, service.Payment{Method: p.Method, Amount: p.Amount})

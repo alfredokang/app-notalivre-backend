@@ -164,6 +164,10 @@ paths:
     $ref: "#/components/pathItems/TaxRatesAdmin"
   /v1/tax-rates:
     $ref: "#/components/pathItems/TaxRates"
+  /v1/admin/tax-phases:
+    $ref: "#/components/pathItems/TaxPhasesAdmin"
+  /v1/tax-phases:
+    $ref: "#/components/pathItems/TaxPhases"
   /v1/admin/tax/simulate:
     $ref: "#/components/pathItems/Simulate"
   /v1/tax/simulate:
@@ -904,6 +908,62 @@ components:
                 schema: { $ref: "#/components/schemas/TaxRate" }
           "409": { $ref: "#/components/responses/Error" }
           "422": { $ref: "#/components/responses/Error" }
+    TaxPhases:
+      get:
+        tags: [Tributos]
+        summary: Lista as fases da transição tributária (2026–2033)
+        description: >-
+          Cada fase diz, para o seu período, quanto das alíquotas de ICMS ainda vale, se PIS e
+          COFINS existem e se o Imposto Seletivo está em vigor.
+        parameters:
+          - $ref: "#/components/parameters/Page"
+          - $ref: "#/components/parameters/Limit"
+        responses:
+          "200":
+            description: Página de fases
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    data: { type: array, items: { $ref: "#/components/schemas/TaxPhase" } }
+                    pagination: { $ref: "#/components/schemas/Pagination" }
+    TaxPhasesAdmin:
+      get:
+        tags: [Tributos]
+        summary: Lista as fases da transição tributária (2026–2033)
+        parameters:
+          - $ref: "#/components/parameters/Page"
+          - $ref: "#/components/parameters/Limit"
+        responses:
+          "200":
+            description: Página de fases
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    data: { type: array, items: { $ref: "#/components/schemas/TaxPhase" } }
+                    pagination: { $ref: "#/components/schemas/Pagination" }
+      post:
+        tags: [Tributos]
+        summary: Cadastra uma fase da transição com vigência
+        description: >-
+          O calendário da Constituição já vem semeado. Use para corrigir uma data quando a lei
+          mudar (encerre a fase antiga com valid_to e cadastre a nova). Fases não se sobrepõem.
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TaxPhaseRequest" }
+        responses:
+          "201":
+            description: Cadastrada
+            content:
+              application/json:
+                schema: { $ref: "#/components/schemas/TaxPhase" }
+          "409": { $ref: "#/components/responses/Error" }
+          "422": { $ref: "#/components/responses/Error" }
     Simulate:
       post:
         tags: [Tributos]
@@ -1041,6 +1101,9 @@ components:
             base_reduction: { $ref: "#/components/schemas/Decimal" }
             fcp_rate: { $ref: "#/components/schemas/Decimal" }
             simples_credit_rate: { $ref: "#/components/schemas/Decimal" }
+            specific_rate:
+              allOf: [{ $ref: "#/components/schemas/Decimal" }]
+              description: adRemICMS do ICMS monofásico de combustível (CST 02 e 61), em R$ por unidade
         pis: { $ref: "#/components/schemas/PisCofinsRule" }
         cofins: { $ref: "#/components/schemas/PisCofinsRule" }
         ipi:
@@ -1055,6 +1118,45 @@ components:
             cst: { type: string, example: "000" }
             class_trib: { type: string, example: "000001" }
             rate_reduction: { $ref: "#/components/schemas/Decimal" }
+            deferral_rate:
+              allOf: [{ $ref: "#/components/schemas/Decimal" }]
+              description: pDif, percentual diferido (CST 510 e 515)
+            no_tax: { type: boolean }
+            monophasic:
+              type: object
+              description: >-
+                IBS/CBS monofásico de combustível (CST 620), ad rem em R$ por unidade. A refinaria
+                ou importadora informa as alíquotas (e as de retenção, se houver); quem revende
+                marca charged_before e a nota só informa o que já foi retido.
+              properties:
+                ibs_rate: { $ref: "#/components/schemas/Decimal" }
+                cbs_rate: { $ref: "#/components/schemas/Decimal" }
+                retention_ibs_rate: { $ref: "#/components/schemas/Decimal" }
+                retention_cbs_rate: { $ref: "#/components/schemas/Decimal" }
+                charged_before: { type: boolean }
+            presumed_credit:
+              type: object
+              description: >-
+                Crédito presumido da operação (gCredPresOper). code é o cCredPres de 2 dígitos
+                (01 produtor rural, 02 transportador autônomo, 03 resíduos, 04 bens usados de
+                pessoa física, 05 a 13 regimes automotivo, ZFM e ALC). Percentual zero omite o
+                grupo daquele tributo.
+              properties:
+                code: { type: string, example: "01" }
+                ibs_rate: { $ref: "#/components/schemas/Decimal" }
+                cbs_rate: { $ref: "#/components/schemas/Decimal" }
+                suspensive: { type: boolean, description: "crédito sob condição suspensiva (vCredPresCondSus)" }
+        is:
+          type: object
+          description: >-
+            Imposto Seletivo do produto. Ignorado enquanto a fase da transição não o põe em
+            vigor; o valor do IS entra na base do IBS e da CBS.
+          properties:
+            cst: { type: string, example: "000" }
+            class_trib: { type: string, example: "000001" }
+            rate: { allOf: [{ $ref: "#/components/schemas/Decimal" }], description: "pIS (ad valorem, %)" }
+            specific_rate: { allOf: [{ $ref: "#/components/schemas/Decimal" }], description: "adRemIS (R$ por unidade)" }
+            unit: { type: string, description: "uTrib, obrigatório com specific_rate" }
             no_tax: { type: boolean }
         exclude_icms_from_pis_base: { type: boolean }
     PisCofinsRule:
@@ -1080,6 +1182,26 @@ components:
         valid_from: { type: string, format: date }
         valid_to: { type: string, format: date }
         source: { type: string, description: Lei ou ato que fixou a alíquota }
+    TaxPhaseRequest:
+      type: object
+      required: [valid_from, source]
+      properties:
+        valid_from: { type: string, format: date }
+        valid_to: { type: string, format: date }
+        icms_reduction: { allOf: [{ $ref: "#/components/schemas/Decimal" }], description: "Percentual das alíquotas de ICMS que deixa de valer (10 em 2029, 100 em 2033)" }
+        pis_cofins_extinct: { type: boolean }
+        selective_tax: { type: boolean }
+        source: { type: string, description: Lei ou ato que fixou a fase }
+    TaxPhase:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        valid_from: { type: string, format: date }
+        valid_to: { type: [string, "null"], format: date }
+        icms_reduction: { $ref: "#/components/schemas/Decimal" }
+        pis_cofins_extinct: { type: boolean }
+        selective_tax: { type: boolean }
+        source: { type: string }
     TaxRate:
       type: object
       properties:
@@ -1113,6 +1235,8 @@ components:
               freight: { $ref: "#/components/schemas/Decimal" }
               insurance: { $ref: "#/components/schemas/Decimal" }
               other: { $ref: "#/components/schemas/Decimal" }
+              selective_quantity: { allOf: [{ $ref: "#/components/schemas/Decimal" }], description: "qTrib do IS; vazio = quantity" }
+              monophasic_quantity: { allOf: [{ $ref: "#/components/schemas/Decimal" }], description: "quantidade do combustível na unidade da alíquota ad rem; vazio = quantity" }
     Tax:
       type: object
       properties:
@@ -1129,6 +1253,9 @@ components:
             cbs: { $ref: "#/components/schemas/Decimal" }
             ibs_uf: { $ref: "#/components/schemas/Decimal" }
             ibs_mun: { $ref: "#/components/schemas/Decimal" }
+            icms_reduction: { $ref: "#/components/schemas/Decimal" }
+            pis_cofins_extinct: { type: boolean }
+            selective_tax: { type: boolean }
         items:
           type: array
           items:
@@ -1140,6 +1267,17 @@ components:
               pis: { $ref: "#/components/schemas/Tax" }
               cofins: { $ref: "#/components/schemas/Tax" }
               ipi: { $ref: "#/components/schemas/Tax" }
+              is:
+                type: object
+                properties:
+                  cst: { type: string }
+                  class_trib: { type: string }
+                  base: { $ref: "#/components/schemas/Decimal" }
+                  rate: { $ref: "#/components/schemas/Decimal" }
+                  specific_rate: { $ref: "#/components/schemas/Decimal" }
+                  unit: { type: string }
+                  quantity: { $ref: "#/components/schemas/Decimal" }
+                  value: { $ref: "#/components/schemas/Decimal" }
               ibs_cbs:
                 type: object
                 properties:
@@ -1150,6 +1288,21 @@ components:
                   ibs_mun: { $ref: "#/components/schemas/Tax" }
                   cbs: { $ref: "#/components/schemas/Tax" }
                   ibs: { $ref: "#/components/schemas/Decimal" }
+                  monophasic:
+                    type: object
+                    properties:
+                      ibs: { $ref: "#/components/schemas/Decimal" }
+                      cbs: { $ref: "#/components/schemas/Decimal" }
+                      ibs_charged_before: { $ref: "#/components/schemas/Decimal" }
+                      cbs_charged_before: { $ref: "#/components/schemas/Decimal" }
+                  presumed_credit:
+                    type: object
+                    properties:
+                      code: { type: string }
+                      base: { $ref: "#/components/schemas/Decimal" }
+                      ibs: { $ref: "#/components/schemas/Decimal" }
+                      cbs: { $ref: "#/components/schemas/Decimal" }
+                      suspensive: { type: boolean }
         totals:
           type: object
           properties:
@@ -1162,6 +1315,7 @@ components:
             v_nf: { $ref: "#/components/schemas/Decimal" }
             v_ibs: { $ref: "#/components/schemas/Decimal" }
             v_cbs: { $ref: "#/components/schemas/Decimal" }
+            v_is: { $ref: "#/components/schemas/Decimal" }
             v_nf_tot: { $ref: "#/components/schemas/Decimal" }
 
     InvoiceRequest:
@@ -1172,6 +1326,14 @@ components:
         model: { type: integer, enum: [55, 65], default: 55 }
         series: { type: integer, default: 1 }
         nature_of_operation: { type: string, example: VENDA DE MERCADORIA }
+        operation:
+          type: string
+          enum: [exit, entry]
+          default: exit
+          description: >-
+            Direção da nota (tpNF). entry é a NF-e de entrada que o comprador emite quando o
+            vendedor não emite (produtor rural ou pessoa física não contribuintes); os perfis
+            dos itens precisam de CFOP de entrada (1, 2 ou 3). Só no modelo 55.
         purpose: { type: integer, default: 1, description: finNFe }
         presence: { type: integer, default: 2, description: indPres }
         final_consumer: { type: boolean }
@@ -1208,6 +1370,8 @@ components:
               other: { $ref: "#/components/schemas/Decimal" }
               origin: { type: integer, default: 0 }
               tax_profile: { type: string }
+              selective_quantity: { allOf: [{ $ref: "#/components/schemas/Decimal" }], description: "qTrib do Imposto Seletivo (litros de álcool, vintenas); vazio = quantity" }
+              monophasic_quantity: { allOf: [{ $ref: "#/components/schemas/Decimal" }], description: "quantidade do combustível na unidade da alíquota ad rem (litros); vazio = quantity" }
         payments:
           type: array
           items:

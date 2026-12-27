@@ -58,6 +58,8 @@ func dryRun(rules tax.Profile) error {
 	one := decimal.MustNew(1, 0)
 	zero := decimal.MustNew(0, 4)
 	_, err := tax.Compute(tax.Item{Quantity: one, UnitPrice: decimal.MustNew(100, 0)}, rules,
-		tax.Rates{CBS: zero, IBSUF: zero, IBSMun: zero}, tax.Context{Simples: len(rules.ICMS.Code) == 3})
+		// SelectiveTax ligado: a regra do IS é conferida no cadastro, mesmo antes de vigorar.
+		tax.Rates{CBS: zero, IBSUF: zero, IBSMun: zero, Phase: tax.Phase{SelectiveTax: true}},
+		tax.Context{Simples: len(rules.ICMS.Code) == 3})
 	return err
 }

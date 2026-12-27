@@ -25,7 +25,8 @@ grupos da reforma já nasce inútil para o regime normal.
 O que **não** se sabe ainda, e por isso é dado e não código (Constituição, Art. 12):
 
 - As alíquotas definitivas de CBS e IBS, que dependem de resolução do Senado. Em 2026
-  valem as de teste: CBS 0,9% e IBS 0,1%.
+  valem as de teste: CBS 0,9% e IBS 0,1%. A de 2027 saiu (Resolução do Senado 61/2026:
+  referência de 10,5%, cobrada com 0,1 ponto a menos); a de 2028 em diante, não.
 - O calendário fino da transição: a CBS e o IS entram em 2027, e o IBS sobe gradualmente
   até 2033.
 - As próximas versões das notas técnicas.
@@ -43,8 +44,8 @@ webhook (`invoice.split_data`).
 | `credential` | Credenciais `kf_` por tenant (HMAC com pepper, escopos setup/nfe:write/nfe:read, revogação, rate limit em memória), mostradas uma única vez; tabela de escopos que nega o que não lista | ✅ F1 |
 | `certificate` | A1 `.pfx` cifrado em repouso, raiz do CNPJ conferida, segredo do antigo apagado na troca, nunca devolvido | ✅ F1 |
 | `numbering` | (inutilização automática pelo worker do `invoice`: rejeitada, não enviada e reserva sem nota; incerta é consultada antes e nunca inutilizada) Série e número com `FOR UPDATE` (50 reservas simultâneas sem buraco nem repetição), homologação e produção separadas, ajuste para quem migra sem poder voltar, lista de buracos a inutilizar | ✅ F1 |
-| `taxrule` | Perfis tributários do tenant, alíquotas de IBS/CBS por vigência e local (só 2026 semeado; sem alíquota, a emissão para), `POST /v1/admin/tax/simulate` | ✅ F1 |
-| `invoice` | `POST /v1/nfe` (NF-e 55): Idempotency-Key, número, tributos pelo perfil, XML assinado e chave gravados antes do envio, consulta pela chave quando incerto, duplicidade tratada como consulta, nfeProc imutável com hash. Cancelamento e carta de correção com procEventoNFe, reenvio seguro (573 = registrado). Faltam: NFC-e e DANFE | ✅ F1 |
+| `taxrule` | Perfis tributários do tenant, alíquotas de IBS/CBS por vigência e local (2026 e 2027 semeados; sem alíquota, a emissão para), fases da transição 2026–2033 por vigência (redução do ICMS, extinção de PIS/COFINS, início do IS), Imposto Seletivo, diferimento, combustível monofásico (ICMS 02/61 e IBS/CBS CST 620) e crédito presumido no perfil, `POST /v1/admin/tax/simulate` | ✅ F1 |
+| `invoice` | `POST /v1/nfe` (NF-e 55): Idempotency-Key, número, tributos pelo perfil, XML assinado e chave gravados antes do envio, consulta pela chave quando incerto, duplicidade tratada como consulta, nfeProc imutável com hash. NF-e de entrada (`operation: entry`, tpNF 0) com conferência do CFOP. Cancelamento e carta de correção com procEventoNFe, reenvio seguro (573 = registrado). Faltam: NFC-e e DANFE | ✅ F1 |
 | `contingency` (no `invoice`) | SVC-AN/SVC-RS da NF-e: ligada por 108/109 (reemite a mesma venda com o mesmo número) ou por 3 falhas de conexão em 10 min (só as próximas notas; a incerta nunca vai para a SVC); sonda no worker desliga quando a UF volta; manual em /v1/admin/contingency. NFC-e offline (tpEmis 9): a venda não espera a SEFAZ — sai na hora com novo número e QR Code v3 assinado (RSA-SHA1, conferido contra o sped-nfe); a online sem resposta fica substituída, nunca reenviada; o worker transmite a offline e, se a online tinha sido autorizada, cancela por substituição (110112), senão libera o número para a inutilização. Falta: EPEC | ✅ F2 |
 | `dfe` | Distribuição de DF-e por NSU (resumos, XML completo e eventos contra o CNPJ), espera de 1 hora depois de 137/656 aplicada no domínio e no worker, manifestação do destinatário (ciência, confirmação, desconhecimento, não realizada) validada no XSD, download do XML completo pela chave depois da ciência | ✅ F4 |
 | `nfse` | NFS-e no padrão nacional (DPS + Sefin Nacional) | F5 |

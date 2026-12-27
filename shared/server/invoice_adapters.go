@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 
 	certcmd "github.com/alfredokang/app-notalivre-backend/internal/modules/certificate/application/command"
@@ -70,8 +71,8 @@ func (a invoiceTaxAdapter) TaxProfile(ctx context.Context, tenantID, code string
 
 func (a invoiceTaxAdapter) TaxRatesAt(ctx context.Context, date time.Time, uf, city string) (tax.Rates, error) {
 	r, err := a.taxes.ResolveRates(ctx, date, uf, city)
-	if errors.Is(err, taxdomain.ErrNoRate) {
-		return tax.Rates{}, invoicedomain.ErrTaxRateMissing
+	if errors.Is(err, taxdomain.ErrNoRate) || errors.Is(err, taxdomain.ErrNoPhase) {
+		return tax.Rates{}, fmt.Errorf("%w: %v", invoicedomain.ErrTaxRateMissing, err)
 	}
 	return r, err
 }

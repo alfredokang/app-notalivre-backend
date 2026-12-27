@@ -74,7 +74,8 @@ func (r *Rate) Covers(date time.Time) bool {
 
 // Resolve escolhe, entre as alíquotas candidatas, a de cada tributo para a data e o local:
 // a mais específica vence a geral. Faltando qualquer uma das três, a resposta é ErrNoRate.
-func Resolve(candidates []*Rate, date time.Time, uf, city string) (tax.Rates, error) {
+// A fase da transição vigente na data vai junto; sem fase, a resposta é ErrNoPhase.
+func Resolve(candidates []*Rate, phases []*Phase, date time.Time, uf, city string) (tax.Rates, error) {
 	pick := func(kind RateKind, local func(*Rate) string, want string) *Rate {
 		var general, specific *Rate
 		for _, r := range candidates {
@@ -98,8 +99,17 @@ func Resolve(candidates []*Rate, date time.Time, uf, city string) (tax.Rates, er
 	if cbs == nil || ibsUF == nil || ibsMun == nil {
 		return tax.Rates{}, domain.ErrNoRate
 	}
-	return tax.Rates{CBS: cbs.Value, IBSUF: ibsUF.Value, IBSMun: ibsMun.Value,
-		Version: cbs.ID + "," + ibsUF.ID + "," + ibsMun.ID}, nil
+	var phase *Phase
+	for _, p := range phases {
+		if p.Covers(date) {
+			phase = p
+		}
+	}
+	if phase == nil {
+		return tax.Rates{}, domain.ErrNoPhase
+	}
+	return tax.Rates{CBS: cbs.Value, IBSUF: ibsUF.Value, IBSMun: ibsMun.Value, Phase: phase.Rules(),
+		Version: cbs.ID + "," + ibsUF.ID + "," + ibsMun.ID + "," + phase.ID}, nil
 }
 
 func day(t time.Time) time.Time {

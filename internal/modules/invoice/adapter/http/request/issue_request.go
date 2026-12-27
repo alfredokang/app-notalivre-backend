@@ -10,8 +10,9 @@ type IssueRequest struct {
 	Model          int       `json:"model"`  // 55
 	Series         int       `json:"series"` // padrão 1
 	NatureOfOp     string    `json:"nature_of_operation"`
-	Purpose        int       `json:"purpose"`  // finNFe, padrão 1
-	Presence       int       `json:"presence"` // indPres, padrão 2 (internet)
+	Operation      string    `json:"operation"` // exit (padrão, tpNF 1) ou entry (tpNF 0)
+	Purpose        int       `json:"purpose"`   // finNFe, padrão 1
+	Presence       int       `json:"presence"`  // indPres, padrão 2 (internet)
 	FinalConsumer  bool      `json:"final_consumer"`
 	Recipient      Recipient `json:"recipient"`
 	Items          []Item    `json:"items"`
@@ -60,6 +61,10 @@ type Item struct {
 	Other       decimal.Fixed `json:"other"`
 	Origin      int           `json:"origin"`
 	TaxProfile  string        `json:"tax_profile"`
+	// SelectiveQuantity é a quantidade na unidade do Imposto Seletivo; vazio = quantity.
+	SelectiveQuantity decimal.Fixed `json:"selective_quantity"`
+	// MonophasicQuantity é a quantidade do combustível na unidade da alíquota ad rem; vazio = quantity.
+	MonophasicQuantity decimal.Fixed `json:"monophasic_quantity"`
 }
 
 // Payment é uma forma de pagamento.

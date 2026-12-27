@@ -190,9 +190,11 @@ type Imposto struct {
 // ICMS tem um grupo por CST (regime normal) ou CSOSN (Simples). Preencha exatamente um.
 type ICMS struct {
 	ICMS00    *ICMS00    `xml:"ICMS00,omitempty"`
+	ICMS02    *ICMS02    `xml:"ICMS02,omitempty"`
 	ICMS20    *ICMS20    `xml:"ICMS20,omitempty"`
 	ICMS40    *ICMS40    `xml:"ICMS40,omitempty"`
 	ICMS60    *ICMS60    `xml:"ICMS60,omitempty"`
+	ICMS61    *ICMS61    `xml:"ICMS61,omitempty"`
 	ICMS90    *ICMS90    `xml:"ICMS90,omitempty"`
 	ICMSSN101 *ICMSSN101 `xml:"ICMSSN101,omitempty"`
 	ICMSSN102 *ICMSSN102 `xml:"ICMSSN102,omitempty"`
@@ -237,6 +239,26 @@ type ICMS40 struct {
 }
 
 // ICMS60 é o ICMS cobrado anteriormente por substituição tributária.
+// ICMS02 é o ICMS monofásico próprio sobre combustíveis (LC 192/2022), de quem produz ou
+// importa: quantidade × alíquota ad rem.
+type ICMS02 struct {
+	Orig      int    `xml:"orig"`
+	CST       string `xml:"CST"`
+	QBCMono   *Dec   `xml:"qBCMono,omitempty"`
+	AdRemICMS Dec    `xml:"adRemICMS"`
+	VICMSMono Dec    `xml:"vICMSMono"`
+}
+
+// ICMS61 é o ICMS monofásico sobre combustíveis cobrado anteriormente: a distribuidora e o
+// posto informam o que já foi recolhido na origem.
+type ICMS61 struct {
+	Orig         int    `xml:"orig"`
+	CST          string `xml:"CST"`
+	QBCMonoRet   *Dec   `xml:"qBCMonoRet,omitempty"`
+	AdRemICMSRet Dec    `xml:"adRemICMSRet"`
+	VICMSMonoRet Dec    `xml:"vICMSMonoRet"`
+}
+
 type ICMS60 struct {
 	Orig       int    `xml:"orig"`
 	CST        string `xml:"CST"`
@@ -400,10 +422,94 @@ type IS struct {
 
 // IBSCBS são o IBS e a CBS do item.
 type IBSCBS struct {
-	CST        string   `xml:"CST"`        // 3 dígitos
-	CClassTrib string   `xml:"cClassTrib"` // 6 dígitos, tabela oficial de classificação
-	IndDoacao  string   `xml:"indDoacao,omitempty"`
-	GIBSCBS    *GIBSCBS `xml:"gIBSCBS,omitempty"`
+	CST        string `xml:"CST"`        // 3 dígitos
+	CClassTrib string `xml:"cClassTrib"` // 6 dígitos, tabela oficial de classificação
+	IndDoacao  string `xml:"indDoacao,omitempty"`
+	// Um só entre GIBSCBS (tributação regular) e GIBSCBSMono (monofásico, CST 620).
+	GIBSCBS     *GIBSCBS     `xml:"gIBSCBS,omitempty"`
+	GIBSCBSMono *GIBSCBSMono `xml:"gIBSCBSMono,omitempty"`
+	// GCredPresOper é o crédito presumido da operação (cCredPres), que convive com o gIBSCBS.
+	GCredPresOper *GCredPresOper `xml:"gCredPresOper,omitempty"`
+}
+
+// GIBSCBSMono é o IBS e a CBS monofásicos dos combustíveis (CST 620), por alíquota ad rem
+// (reais por unidade). O leiaute também tem a forma ad valorem, que este pacote ainda não
+// gera.
+type GIBSCBSMono struct {
+	GIBSMonoAdRem   *GMonoAdRemIBS `xml:"gIBSMonoAdRem,omitempty"`
+	GCBSMonoAdRem   *GMonoAdRemCBS `xml:"gCBSMonoAdRem,omitempty"`
+	VTotIBSMonoItem Dec            `xml:"vTotIBSMonoItem"`
+	VTotCBSMonoItem Dec            `xml:"vTotCBSMonoItem"`
+}
+
+// GMonoAdRemIBS é o IBS monofásico ad rem: o padrão (quem produz ou importa), a retenção
+// (quem retém pelo adquirente) e o retido antes (quem revende o que já foi tributado).
+type GMonoAdRemIBS struct {
+	GMonoPadrao *GMonoPadraoIBS `xml:"gMonoPadrao,omitempty"`
+	GMonoReten  *GMonoRetenIBS  `xml:"gMonoReten,omitempty"`
+	GMonoRet    *GMonoRetIBS    `xml:"gMonoRet,omitempty"`
+}
+
+// GMonoPadraoIBS é o IBS monofásico padrão.
+type GMonoPadraoIBS struct {
+	QBCMono  Dec `xml:"qBCMono"`
+	AdRemIBS Dec `xml:"adRemIBS"`
+	VIBSMono Dec `xml:"vIBSMono"`
+}
+
+// GMonoRetenIBS é o IBS monofásico sujeito a retenção.
+type GMonoRetenIBS struct {
+	QBCMonoReten  Dec `xml:"qBCMonoReten"`
+	AdRemIBSReten Dec `xml:"adRemIBSReten"`
+	VIBSMonoReten Dec `xml:"vIBSMonoReten"`
+}
+
+// GMonoRetIBS é o IBS monofásico retido anteriormente.
+type GMonoRetIBS struct {
+	VIBSMonoRet Dec `xml:"vIBSMonoRet"`
+}
+
+// GMonoAdRemCBS é a CBS monofásica ad rem.
+type GMonoAdRemCBS struct {
+	GMonoPadrao *GMonoPadraoCBS `xml:"gMonoPadrao,omitempty"`
+	GMonoReten  *GMonoRetenCBS  `xml:"gMonoReten,omitempty"`
+	GMonoRet    *GMonoRetCBS    `xml:"gMonoRet,omitempty"`
+}
+
+// GMonoPadraoCBS é a CBS monofásica padrão.
+type GMonoPadraoCBS struct {
+	QBCMono  Dec `xml:"qBCMono"`
+	AdRemCBS Dec `xml:"adRemCBS"`
+	VCBSMono Dec `xml:"vCBSMono"`
+}
+
+// GMonoRetenCBS é a CBS monofásica sujeita a retenção.
+type GMonoRetenCBS struct {
+	QBCMonoReten  Dec `xml:"qBCMonoReten"`
+	AdRemCBSReten Dec `xml:"adRemCBSReten"`
+	VCBSMonoReten Dec `xml:"vCBSMonoReten"`
+}
+
+// GMonoRetCBS é a CBS monofásica retida anteriormente.
+type GMonoRetCBS struct {
+	VCBSMonoRet Dec `xml:"vCBSMonoRet"`
+}
+
+// GCredPresOper é o crédito presumido de IBS e CBS da operação (LC 214/2025, arts. 168 a
+// 171, 311, 312, 444 a 467).
+type GCredPresOper struct {
+	VBCCredPres  Dec        `xml:"vBCCredPres"`
+	CCredPres    string     `xml:"cCredPres"` // 2 dígitos, tabela oficial
+	GIBSCredPres *GCredPres `xml:"gIBSCredPres,omitempty"`
+	GCBSCredPres *GCredPres `xml:"gCBSCredPres,omitempty"`
+}
+
+// GCredPres é o crédito presumido de um tributo. Preencha VCredPres ou, quando o crédito
+// depende de condição suspensiva, VCredPresCondSus — nunca os dois.
+type GCredPres struct {
+	PCredPres        Dec  `xml:"pCredPres"`
+	VCredPres        *Dec `xml:"vCredPres,omitempty"`
+	VCredPresCondSus *Dec `xml:"vCredPresCondSus,omitempty"`
 }
 
 // GIBSCBS é a base e o cálculo do IBS (UF e município) e da CBS.
@@ -496,18 +602,25 @@ type ICMSTot struct {
 	VST          Dec  `xml:"vST"`
 	VFCPST       Dec  `xml:"vFCPST"`
 	VFCPSTRet    Dec  `xml:"vFCPSTRet"`
-	VProd        Dec  `xml:"vProd"`
-	VFrete       Dec  `xml:"vFrete"`
-	VSeg         Dec  `xml:"vSeg"`
-	VDesc        Dec  `xml:"vDesc"`
-	VII          Dec  `xml:"vII"`
-	VIPI         Dec  `xml:"vIPI"`
-	VIPIDevol    Dec  `xml:"vIPIDevol"`
-	VPIS         Dec  `xml:"vPIS"`
-	VCOFINS      Dec  `xml:"vCOFINS"`
-	VOutro       Dec  `xml:"vOutro"`
-	VNF          Dec  `xml:"vNF"`
-	VTotTrib     *Dec `xml:"vTotTrib,omitempty"`
+	// ICMS monofásico dos combustíveis: só presentes quando algum item tem.
+	QBCMono        *Dec `xml:"qBCMono,omitempty"`
+	VICMSMono      *Dec `xml:"vICMSMono,omitempty"`
+	QBCMonoReten   *Dec `xml:"qBCMonoReten,omitempty"`
+	VICMSMonoReten *Dec `xml:"vICMSMonoReten,omitempty"`
+	QBCMonoRet     *Dec `xml:"qBCMonoRet,omitempty"`
+	VICMSMonoRet   *Dec `xml:"vICMSMonoRet,omitempty"`
+	VProd          Dec  `xml:"vProd"`
+	VFrete         Dec  `xml:"vFrete"`
+	VSeg           Dec  `xml:"vSeg"`
+	VDesc          Dec  `xml:"vDesc"`
+	VII            Dec  `xml:"vII"`
+	VIPI           Dec  `xml:"vIPI"`
+	VIPIDevol      Dec  `xml:"vIPIDevol"`
+	VPIS           Dec  `xml:"vPIS"`
+	VCOFINS        Dec  `xml:"vCOFINS"`
+	VOutro         Dec  `xml:"vOutro"`
+	VNF            Dec  `xml:"vNF"`
+	VTotTrib       *Dec `xml:"vTotTrib,omitempty"`
 }
 
 // ISTot é o total do Imposto Seletivo.
@@ -517,9 +630,20 @@ type ISTot struct {
 
 // IBSCBSTot são os totais do IBS e da CBS.
 type IBSCBSTot struct {
-	VBCIBSCBS Dec      `xml:"vBCIBSCBS"`
-	GIBS      *GIBSTot `xml:"gIBS,omitempty"`
-	GCBS      *GCBSTot `xml:"gCBS,omitempty"`
+	VBCIBSCBS Dec       `xml:"vBCIBSCBS"`
+	GIBS      *GIBSTot  `xml:"gIBS,omitempty"`
+	GCBS      *GCBSTot  `xml:"gCBS,omitempty"`
+	GMono     *GMonoTot `xml:"gMono,omitempty"`
+}
+
+// GMonoTot é o total do IBS e da CBS monofásicos.
+type GMonoTot struct {
+	VIBSMono      Dec `xml:"vIBSMono"`
+	VCBSMono      Dec `xml:"vCBSMono"`
+	VIBSMonoReten Dec `xml:"vIBSMonoReten"`
+	VCBSMonoReten Dec `xml:"vCBSMonoReten"`
+	VIBSMonoRet   Dec `xml:"vIBSMonoRet"`
+	VCBSMonoRet   Dec `xml:"vCBSMonoRet"`
 }
 
 // GIBSTot é o total do IBS.

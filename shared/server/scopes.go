@@ -21,7 +21,7 @@ func scopeFor(r *http.Request) string {
 			return "nfe:read"
 		}
 		return "nfe:write"
-	case path == "/tax/simulate", path == "/tax-rates" && read:
+	case path == "/tax/simulate", path == "/tax-rates" && read, path == "/tax-phases" && read:
 		return "nfe:read"
 	case strings.HasPrefix(path, "/issuers"), strings.HasPrefix(path, "/tax-profiles"):
 		return "setup"

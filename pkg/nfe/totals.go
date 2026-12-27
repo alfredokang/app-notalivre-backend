@@ -115,7 +115,8 @@ func ComputeTotals(items []Det, includeNFTot bool) (Total, error) {
 	}
 	if includeNFTot {
 		nfTot := total.ICMSTot.VNF
-		for _, v := range []Dec{vIS, ibs.vIBS, ibs.vCBS} {
+		// O monofásico entra pelo total do item (padrão + retenção), como o IBS/CBS regular.
+		for _, v := range []Dec{vIS, ibs.vIBS, ibs.vCBS, ibs.totMonoIBS, ibs.totMonoCBS} {
 			if nfTot, err = nfTot.Add(v); err != nil {
 				return Total{}, err
 			}
@@ -145,11 +146,34 @@ func sumICMS(t *ICMSTot, icms *ICMS, add func(*Dec, *Dec) error) error {
 		pairs = []pair{{&t.VBC, icms.ICMS90.VBC}, {&t.VICMS, icms.ICMS90.VICMS}}
 	case icms.ICMSSN900 != nil:
 		pairs = []pair{{&t.VBC, icms.ICMSSN900.VBC}, {&t.VICMS, icms.ICMSSN900.VICMS}}
+	case icms.ICMS02 != nil:
+		g := icms.ICMS02
+		return addMono(&t.QBCMono, &t.VICMSMono, g.QBCMono, g.VICMSMono, add)
+	case icms.ICMS61 != nil:
+		g := icms.ICMS61
+		return addMono(&t.QBCMonoRet, &t.VICMSMonoRet, g.QBCMonoRet, g.VICMSMonoRet, add)
 	}
 	for _, p := range pairs {
 		if err := add(p.dst, p.v); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+// addMono soma a quantidade e o valor do ICMS monofásico, criando os totais na primeira vez.
+func addMono(qDst, vDst **Dec, q *Dec, v Dec, add func(*Dec, *Dec) error) error {
+	if *vDst == nil {
+		*vDst = &Dec{}
+	}
+	if err := add(*vDst, &v); err != nil {
+		return err
+	}
+	if q != nil {
+		if *qDst == nil {
+			*qDst = &Dec{}
+		}
+		return add(*qDst, q)
 	}
 	return nil
 }
@@ -191,7 +215,12 @@ func normalize(t ICMSTot) ICMSTot {
 		&t.VPIS, &t.VCOFINS, &t.VOutro, &t.VNF} {
 		*f = money(*f)
 	}
-	for _, f := range []*Dec{t.VFCPUFDest, t.VICMSUFDest, t.VICMSUFRemet, t.VTotTrib} {
+	for _, f := range []*Dec{t.QBCMono, t.QBCMonoReten, t.QBCMonoRet} {
+		if f != nil {
+			*f, _ = f.Rescale(2, decimal.HalfUp) // qBCMono do ICMS: 2 casas no leiaute
+		}
+	}
+	for _, f := range []*Dec{t.VFCPUFDest, t.VICMSUFDest, t.VICMSUFRemet, t.VTotTrib, t.VICMSMono, t.VICMSMonoReten, t.VICMSMonoRet} {
 		if f != nil {
 			*f = money(*f)
 		}
@@ -203,6 +232,12 @@ type ibsAcc struct {
 	present                                      bool
 	vBC, vIBSUF, vIBSMun, vIBS, vCBS             Dec
 	difUF, difMun, difCBS, devUF, devMun, devCBS Dec
+	// Crédito presumido: o normal e o sob condição suspensiva, de cada tributo.
+	credIBS, credIBSSus, credCBS, credCBSSus Dec
+	// Monofásico.
+	hasMono                                bool
+	monoIBS, monoCBS, retenIBS, retenCBS   Dec
+	retIBS, retCBS, totMonoIBS, totMonoCBS Dec
 }
 
 func (a *ibsAcc) add(g *IBSCBS) error {
@@ -210,6 +245,12 @@ func (a *ibsAcc) add(g *IBSCBS) error {
 		return nil
 	}
 	a.present = true
+	if err := a.addCredPres(g.GCredPresOper); err != nil {
+		return err
+	}
+	if err := a.addMono(g.GIBSCBSMono); err != nil {
+		return err
+	}
 	if g.GIBSCBS == nil {
 		return nil
 	}
@@ -246,18 +287,83 @@ func (a *ibsAcc) add(g *IBSCBS) error {
 	return nil
 }
 
+// sumInto soma cada par (destino, valor), ignorando valor nil.
+func sumInto(pairs ...[2]*Dec) error {
+	for _, p := range pairs {
+		if p[1] == nil {
+			continue
+		}
+		sum, err := p[0].Add(*p[1])
+		if err != nil {
+			return err
+		}
+		*p[0] = sum
+	}
+	return nil
+}
+
+func (a *ibsAcc) addCredPres(c *GCredPresOper) error {
+	if c == nil {
+		return nil
+	}
+	var pairs [][2]*Dec
+	if g := c.GIBSCredPres; g != nil {
+		pairs = append(pairs, [2]*Dec{&a.credIBS, g.VCredPres}, [2]*Dec{&a.credIBSSus, g.VCredPresCondSus})
+	}
+	if g := c.GCBSCredPres; g != nil {
+		pairs = append(pairs, [2]*Dec{&a.credCBS, g.VCredPres}, [2]*Dec{&a.credCBSSus, g.VCredPresCondSus})
+	}
+	return sumInto(pairs...)
+}
+
+func (a *ibsAcc) addMono(m *GIBSCBSMono) error {
+	if m == nil {
+		return nil
+	}
+	a.hasMono = true
+	pairs := [][2]*Dec{{&a.totMonoIBS, &m.VTotIBSMonoItem}, {&a.totMonoCBS, &m.VTotCBSMonoItem}}
+	if g := m.GIBSMonoAdRem; g != nil {
+		if g.GMonoPadrao != nil {
+			pairs = append(pairs, [2]*Dec{&a.monoIBS, &g.GMonoPadrao.VIBSMono})
+		}
+		if g.GMonoReten != nil {
+			pairs = append(pairs, [2]*Dec{&a.retenIBS, &g.GMonoReten.VIBSMonoReten})
+		}
+		if g.GMonoRet != nil {
+			pairs = append(pairs, [2]*Dec{&a.retIBS, &g.GMonoRet.VIBSMonoRet})
+		}
+	}
+	if g := m.GCBSMonoAdRem; g != nil {
+		if g.GMonoPadrao != nil {
+			pairs = append(pairs, [2]*Dec{&a.monoCBS, &g.GMonoPadrao.VCBSMono})
+		}
+		if g.GMonoReten != nil {
+			pairs = append(pairs, [2]*Dec{&a.retenCBS, &g.GMonoReten.VCBSMonoReten})
+		}
+		if g.GMonoRet != nil {
+			pairs = append(pairs, [2]*Dec{&a.retCBS, &g.GMonoRet.VCBSMonoRet})
+		}
+	}
+	return sumInto(pairs...)
+}
+
 func (a *ibsAcc) total() *IBSCBSTot {
-	zero := money(Dec{})
-	return &IBSCBSTot{
+	t := &IBSCBSTot{
 		VBCIBSCBS: money(a.vBC),
 		GIBS: &GIBSTot{
 			GIBSUF:           GIBSUFTot{VDif: money(a.difUF), VDevTrib: money(a.devUF), VIBSUF: money(a.vIBSUF)},
 			GIBSMun:          GIBSMunTot{VDif: money(a.difMun), VDevTrib: money(a.devMun), VIBSMun: money(a.vIBSMun)},
 			VIBS:             money(a.vIBS),
-			VCredPres:        zero,
-			VCredPresCondSus: zero,
+			VCredPres:        money(a.credIBS),
+			VCredPresCondSus: money(a.credIBSSus),
 		},
 		GCBS: &GCBSTot{VDif: money(a.difCBS), VDevTrib: money(a.devCBS), VCBS: money(a.vCBS),
-			VCredPres: zero, VCredPresCondSus: zero},
+			VCredPres: money(a.credCBS), VCredPresCondSus: money(a.credCBSSus)},
 	}
+	if a.hasMono {
+		t.GMono = &GMonoTot{VIBSMono: money(a.monoIBS), VCBSMono: money(a.monoCBS),
+			VIBSMonoReten: money(a.retenIBS), VCBSMonoReten: money(a.retenCBS),
+			VIBSMonoRet: money(a.retIBS), VCBSMonoRet: money(a.retCBS)}
+	}
+	return t
 }

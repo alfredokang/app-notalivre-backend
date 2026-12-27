@@ -24,3 +24,12 @@ type RateRepository interface {
 	Candidates(ctx context.Context, date time.Time, uf, city string) ([]*entity.Rate, error)
 	List(ctx context.Context, page pagination.Params) ([]*entity.Rate, int64, error)
 }
+
+// PhaseRepository guarda as fases da transição por vigência.
+type PhaseRepository interface {
+	// Add devolve domain.ErrPhaseOverlap se o período cruza outra fase.
+	Add(ctx context.Context, p *entity.Phase) error
+	// At devolve as fases vigentes na data (no máximo uma, pela restrição do banco).
+	At(ctx context.Context, date time.Time) ([]*entity.Phase, error)
+	List(ctx context.Context, page pagination.Params) ([]*entity.Phase, int64, error)
+}

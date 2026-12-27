@@ -28,11 +28,25 @@ type Rate struct {
 	Source    string        `json:"source"`
 }
 
-// Rates são as alíquotas resolvidas para uma data e local.
+// Phase é uma fase da transição com vigência.
+type Phase struct {
+	ID               string        `json:"id"`
+	ValidFrom        string        `json:"valid_from"`
+	ValidTo          *string       `json:"valid_to"`
+	ICMSReduction    decimal.Fixed `json:"icms_reduction"`
+	PISCOFINSExtinct bool          `json:"pis_cofins_extinct"`
+	SelectiveTax     bool          `json:"selective_tax"`
+	Source           string        `json:"source"`
+}
+
+// Rates são as alíquotas resolvidas para uma data e local, com a fase da transição.
 type Rates struct {
-	CBS    decimal.Fixed `json:"cbs"`
-	IBSUF  decimal.Fixed `json:"ibs_uf"`
-	IBSMun decimal.Fixed `json:"ibs_mun"`
+	CBS              decimal.Fixed `json:"cbs"`
+	IBSUF            decimal.Fixed `json:"ibs_uf"`
+	IBSMun           decimal.Fixed `json:"ibs_mun"`
+	ICMSReduction    decimal.Fixed `json:"icms_reduction"`
+	PISCOFINSExtinct bool          `json:"pis_cofins_extinct"`
+	SelectiveTax     bool          `json:"selective_tax"`
 }
 
 // Tax é um tributo calculado.
@@ -52,6 +66,39 @@ type IBSCBS struct {
 	IBSMun    *Tax           `json:"ibs_mun,omitempty"`
 	CBS       *Tax           `json:"cbs,omitempty"`
 	IBS       *decimal.Fixed `json:"ibs,omitempty"`
+	// Monophasic é o IBS/CBS monofásico do combustível (CST 620).
+	Monophasic *Monophasic `json:"monophasic,omitempty"`
+	// PresumedCredit é o crédito presumido da operação.
+	PresumedCredit *PresumedCredit `json:"presumed_credit,omitempty"`
+}
+
+// Monophasic é o IBS/CBS monofásico do item: o devido (padrão + retenção) e o retido antes.
+type Monophasic struct {
+	IBS              *decimal.Fixed `json:"ibs,omitempty"`
+	CBS              *decimal.Fixed `json:"cbs,omitempty"`
+	IBSChargedBefore *decimal.Fixed `json:"ibs_charged_before,omitempty"`
+	CBSChargedBefore *decimal.Fixed `json:"cbs_charged_before,omitempty"`
+}
+
+// PresumedCredit é o crédito presumido calculado.
+type PresumedCredit struct {
+	Code       string         `json:"code"`
+	Base       decimal.Fixed  `json:"base"`
+	IBS        *decimal.Fixed `json:"ibs,omitempty"`
+	CBS        *decimal.Fixed `json:"cbs,omitempty"`
+	Suspensive bool           `json:"suspensive"`
+}
+
+// IS é o Imposto Seletivo calculado.
+type IS struct {
+	CST          string         `json:"cst"`
+	ClassTrib    string         `json:"class_trib"`
+	Base         *decimal.Fixed `json:"base,omitempty"`
+	Rate         *decimal.Fixed `json:"rate,omitempty"`
+	SpecificRate *decimal.Fixed `json:"specific_rate,omitempty"`
+	Unit         string         `json:"unit,omitempty"`
+	Quantity     *decimal.Fixed `json:"quantity,omitempty"`
+	Value        *decimal.Fixed `json:"value,omitempty"`
 }
 
 // Item é um item simulado.
@@ -62,6 +109,7 @@ type Item struct {
 	PIS    *Tax          `json:"pis,omitempty"`
 	COFINS *Tax          `json:"cofins,omitempty"`
 	IPI    *Tax          `json:"ipi,omitempty"`
+	IS     *IS           `json:"is,omitempty"`
 	IBSCBS *IBSCBS       `json:"ibs_cbs,omitempty"`
 }
 
@@ -77,6 +125,7 @@ type Totals struct {
 	VNF  decimal.Fixed  `json:"v_nf"`
 	VIBS *decimal.Fixed `json:"v_ibs,omitempty"`
 	VCBS *decimal.Fixed `json:"v_cbs,omitempty"`
+	VIS  *decimal.Fixed `json:"v_is,omitempty"`
 	// VNFTot é o valor com IBS, CBS e IS — o que o consumidor vai pagar quando eles
 	// deixarem de ser só destacados.
 	VNFTot *decimal.Fixed `json:"v_nf_tot,omitempty"`

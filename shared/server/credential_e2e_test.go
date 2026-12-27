@@ -84,7 +84,13 @@ func TestCredenciaisPorTenant(t *testing.T) {
 	}
 
 	// Token errado, adulterado e revogado: o mesmo 401.
-	for _, bad := range []string{"kf_naoexiste_" + strings.Repeat("x", 40), tokenB[:len(tokenB)-1] + "x", "qualquer"} {
+	// Troca o último caractere por outro: com "x" fixo, um token que já terminasse em "x"
+	// ficaria igual e o teste falharia de vez em quando.
+	last := "x"
+	if strings.HasSuffix(tokenB, "x") {
+		last = "y"
+	}
+	for _, bad := range []string{"kf_naoexiste_" + strings.Repeat("x", 40), tokenB[:len(tokenB)-1] + last, "qualquer"} {
 		if rec, _ := do(t, h, http.MethodGet, "/v1/nfe", bad, nil); rec.Code != http.StatusUnauthorized {
 			t.Errorf("token %q: %d", bad[:12], rec.Code)
 		}

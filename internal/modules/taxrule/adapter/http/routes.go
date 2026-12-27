@@ -16,16 +16,19 @@ func RegisterAdminRoutes(r chi.Router, h *handler.TaxRuleHandler) {
 	r.Put("/tax-profiles/{code}", h.SaveProfile)
 	r.Get("/tax-rates", h.ListRates)
 	r.Post("/tax-rates", h.AddRate)
+	r.Get("/tax-phases", h.ListPhases)
+	r.Post("/tax-phases", h.AddPhase)
 	r.Post("/tax/simulate", h.Simulate)
 }
 
 // RegisterTenantRoutes pendura o que uma credencial de tenant alcança: os próprios perfis,
-// a simulação e a leitura das alíquotas. Cadastrar alíquota é só do administrador — é lei,
-// vale para todos os tenants da instalação.
+// a simulação e a leitura das alíquotas e das fases da transição. Cadastrar alíquota ou fase
+// é só do administrador — é lei, vale para todos os tenants da instalação.
 func RegisterTenantRoutes(r chi.Router, h *handler.TaxRuleHandler) {
 	r.Get("/tax-profiles", h.ListProfiles)
 	r.Get("/tax-profiles/{code}", h.GetProfile)
 	r.Put("/tax-profiles/{code}", h.SaveProfile)
 	r.Get("/tax-rates", h.ListRates)
+	r.Get("/tax-phases", h.ListPhases)
 	r.Post("/tax/simulate", h.Simulate)
 }

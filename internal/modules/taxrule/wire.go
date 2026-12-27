@@ -20,7 +20,8 @@ type Module struct {
 
 // NewModule monta a árvore de dependências.
 func NewModule(db *sql.DB) *Module {
-	svc := usecase.NewTaxRuleService(postgres.NewProfileRepository(db), postgres.NewRateRepository(db))
+	svc := usecase.NewTaxRuleService(postgres.NewProfileRepository(db), postgres.NewRateRepository(db),
+		postgres.NewPhaseRepository(db))
 	return &Module{Service: svc, handler: handler.NewTaxRuleHandler(svc)}
 }
 

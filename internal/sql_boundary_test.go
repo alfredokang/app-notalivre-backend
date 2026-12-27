@@ -41,6 +41,7 @@ var tableOwners = map[string]string{
 	"numbering_series":         "numbering",
 	"taxrule_profiles":         "taxrule",
 	"taxrule_rates":            "taxrule",
+	"taxrule_phases":           "taxrule",
 	// A tabela de controle das migrations não é de ninguém: quem a usa é o comando
 	// `migrate`, fora dos módulos.
 	"schema_migrations": "",

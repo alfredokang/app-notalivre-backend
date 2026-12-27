@@ -261,6 +261,54 @@ As alíquotas de IBS e CBS ficam numa tabela por vigência (`/v1/admin/tax-rates
 2026 vêm cadastradas; para datas sem alíquota oficial, a simulação e a emissão respondem
 `TAX_RATE_MISSING` em vez de usar um número inventado.
 
+### Regimes tributários e a transição da reforma
+
+O porte (MEI, ME, EPP, demais) e a natureza jurídica (LTDA, SA, individual) não mudam a
+conta: o que muda é o **regime**, que vai no CRT do emitente, e o **perfil tributário**
+de cada operação, que o contador define.
+
+| Regime | CRT | ICMS no perfil | PIS/COFINS no perfil (até 2026) | IBS/CBS no perfil |
+|---|---|---|---|---|
+| MEI | 4 | CSOSN (102, 900…) | CST 49/99, sem alíquota | Opcional em 2026; a partir de 2027, a classificação do item |
+| Simples Nacional (ME/EPP) | 1 | CSOSN (101, 102, 500, 900…) | CST 49/99, sem alíquota | Idem; quem optar pelo regime regular do IBS/CBS informa o CST cheio (000) |
+| Simples com sublimite excedido | 2 | **CST** (00, 20, 40, 60, 90), como o regime normal | CST 49/99 | Idem |
+| Lucro Presumido | 3 | CST | Cumulativo: CST 01, 0,65% e 3% | Obrigatório desde 03/08/2026 |
+| Lucro Real | 3 | CST | Não cumulativo: CST 01, 1,65% e 7,6% | Obrigatório desde 03/08/2026 |
+
+O CRT 2 usa CST e não CSOSN: o ICMS dele é apurado fora do DAS, e CSOSN com CRT 2 é a
+rejeição 591.
+
+O que muda ano a ano vem da tabela de fases (`GET /v1/tax-phases`), sem mexer no perfil:
+
+| Período | O que o motor faz |
+|---|---|
+| 2026 | Tudo convive; IBS/CBS destacados para teste (CBS 0,9%, IBS 0,1%) |
+| 2027 (jan) | PIS e COFINS saem da nota; CBS 10,4% e IBS 0,05% + 0,05% |
+| 02/02/2027 em diante | Imposto Seletivo em vigor para quem tem `is` no perfil; o IS entra na base do IBS/CBS |
+| 2029 a 2032 | O pICMS e o pFCP do perfil valem 90%, 80%, 70% e 60% |
+| 2033 | ICMS zerado |
+
+Sem a alíquota da CBS do ano cadastrada (a de 2028 ainda depende do Senado), a emissão
+para com `TAX_RATE_MISSING` em vez de usar número inventado.
+
+Casos especiais que o perfil cobre:
+
+- **Diferimento** (CST 510/515): `ibs_cbs.deferral_rate` é o pDif; a nota sai com gDif.
+- **Combustível monofásico**: ICMS CST 02 (refinaria ou importadora) ou 61 (revenda),
+  com `icms.specific_rate` em R$ por litro; IBS/CBS no CST 620 com
+  `ibs_cbs.monophasic`. A refinaria informa as alíquotas ad rem (e as de retenção);
+  o posto marca `charged_before` e a nota só informa o que já foi retido. O item pode
+  mandar `monophasic_quantity` quando a unidade comercial não é a da alíquota.
+- **Crédito presumido** (`ibs_cbs.presumed_credit`): cCredPres e percentuais. Na compra
+  de produtor rural ou de pessoa física não contribuinte, quem documenta é o comprador:
+  emita com `"operation": "entry"` (NF-e de entrada, tpNF 0) e um perfil de CFOP 1xxx/2xxx.
+
+As alíquotas ad rem do combustível e os percentuais de crédito presumido são do ato
+vigente e vão no perfil; o motor não traz nenhum embutido.
+
+Fora do escopo da NF-e: os CST 220 e 221 (incorporação, parcelamento e locação de
+imóveis) e 222 (transporte internacional de passageiros) não saem em nota de mercadoria.
+
 ## Usar como biblioteca Go
 
 ```go

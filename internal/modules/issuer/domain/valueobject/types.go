@@ -92,8 +92,8 @@ func ParseZipCode(raw string) (string, error) {
 
 // TaxRegime é o CRT do XML.
 //
-// Ele decide como o ICMS de cada item sai: no Simples (1, 2 e 4) por CSOSN, no regime
-// normal (3) por CST. E, na reforma tributária, decide desde quando o IBS e a CBS são
+// Ele decide como o ICMS de cada item sai: no Simples (1) e no MEI (4) por CSOSN; no
+// Simples com sublimite excedido (2) e no regime normal (3) por CST. E, na reforma tributária, decide desde quando o IBS e a CBS são
 // obrigatórios no documento — Simples e MEI só a partir de 2027.
 type TaxRegime int
 
@@ -113,8 +113,10 @@ func ParseTaxRegime(v int) (TaxRegime, error) {
 	return 0, domain.ErrInvalidTaxRegime
 }
 
-// IsSimples diz se o ICMS sai por CSOSN.
-func (t TaxRegime) IsSimples() bool { return t != RegimeNormal }
+// UsesCSOSN diz se o ICMS sai por CSOSN: só no Simples Nacional (1) e no MEI (4). O CRT 2
+// (Simples com receita acima do sublimite) apura o ICMS fora do DAS e informa CST, como o
+// regime normal; CSOSN com CRT 2 é a rejeição 591.
+func (t TaxRegime) UsesCSOSN() bool { return t == SimplesNacional || t == MEI }
 
 // StateRegistration é a inscrição estadual: só dígitos, ou "ISENTO". Por isso é texto.
 //

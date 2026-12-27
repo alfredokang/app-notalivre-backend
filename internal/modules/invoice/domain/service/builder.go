@@ -56,7 +56,19 @@ type Line struct {
 	Discount, Freight, Insurance, Other      decimal.Fixed
 	Origin                                   int
 	Profile                                  string
+	// SelectiveQuantity é a quantidade na unidade do Imposto Seletivo (qTrib do IS, como
+	// litros de álcool); zero = Quantity.
+	SelectiveQuantity decimal.Fixed
+	// MonophasicQuantity é a quantidade do combustível na unidade da alíquota ad rem do
+	// ICMS e do IBS/CBS monofásicos (litros); zero = Quantity.
+	MonophasicQuantity decimal.Fixed
 }
+
+// Operation é a direção da nota (tpNF).
+const (
+	OperationExit  = "exit"  // tpNF 1, saída: a venda, o padrão
+	OperationEntry = "entry" // tpNF 0, entrada: a compra que o próprio comprador documenta
+)
 
 // Payment é uma forma de pagamento.
 type Payment struct {
@@ -66,8 +78,12 @@ type Payment struct {
 
 // Draft é o pedido de emissão já validado no formato.
 type Draft struct {
-	Model, Series  int
-	NatOp          string
+	Model, Series int
+	NatOp         string
+	// Operation é OperationExit (padrão) ou OperationEntry. A NF-e de entrada é a que o
+	// comprador emite quando o vendedor não emite: produtor rural ou pessoa física não
+	// contribuintes, por exemplo — é nela que vai o crédito presumido da compra.
+	Operation      string
 	Issued         time.Time
 	Purpose        int // finNFe: 1 normal
 	Presence       int // indPres: 1 presencial, 2 internet, 9 outros
@@ -86,6 +102,15 @@ type Draft struct {
 func (d Draft) Validate(issuer IssuerSnapshot) error {
 	if d.Model != 55 && d.Model != 65 {
 		return fmt.Errorf("%w: modelo 55 (NF-e) ou 65 (NFC-e)", domain.ErrInvalidRequest)
+	}
+	switch d.Operation {
+	case "", OperationExit:
+	case OperationEntry:
+		if d.Model != 55 {
+			return fmt.Errorf("%w: nota de entrada só na NF-e (modelo 55)", domain.ErrInvalidRequest)
+		}
+	default:
+		return fmt.Errorf("%w: operation é %q ou %q", domain.ErrInvalidRequest, OperationExit, OperationEntry)
 	}
 	if strings.TrimSpace(d.NatOp) == "" || len(d.Lines) == 0 || len(d.Payments) == 0 {
 		return domain.ErrRequiredField
@@ -153,8 +178,22 @@ func Build(d Draft, issuer IssuerSnapshot, number, code int, taxes []tax.Result)
 		return nil, "", err
 	}
 
+	tpNF := 1
+	if d.Operation == OperationEntry {
+		tpNF = 0
+	}
 	items := make([]nfe.Det, len(d.Lines))
 	for i, l := range d.Lines {
+		// O CFOP tem de bater com a direção: 1, 2 ou 3 na entrada; 5, 6 ou 7 na saída. A SEFAZ
+		// rejeita a nota que mistura, e o erro aqui aponta o perfil errado.
+		if c := taxes[i].CFOP; c == "" || (tpNF == 0) != strings.ContainsRune("123", rune(c[0])) {
+			want := "5, 6 ou 7 (saída)"
+			if tpNF == 0 {
+				want = "1, 2 ou 3 (entrada)"
+			}
+			return nil, "", fmt.Errorf("%w: item %d — o CFOP %s do perfil %q não é de %s",
+				domain.ErrInvalidRequest, i+1, c, l.Profile, want)
+		}
 		gtin := l.GTIN
 		if gtin == "" {
 			gtin = "SEM GTIN"
@@ -219,7 +258,7 @@ func Build(d Draft, issuer IssuerSnapshot, number, code int, taxes []tax.Result)
 	n := &nfe.NFe{InfNFe: nfe.InfNFe{
 		ID: "NFe" + k,
 		Ide: nfe.Ide{CUF: ufCode, CNF: k[35:43], NatOp: clean(d.NatOp, 60), Mod: d.Model, Serie: d.Series, NNF: number,
-			DhEmi: issued.Format("2006-01-02T15:04:05-07:00"), TpNF: 1, IdDest: idDest, CMunFG: issuer.Address.CityCode,
+			DhEmi: issued.Format("2006-01-02T15:04:05-07:00"), TpNF: tpNF, IdDest: idDest, CMunFG: issuer.Address.CityCode,
 			TpImp: tpImp, TpEmis: tpEmis, CDV: int(k[43] - '0'), TpAmb: tpAmb, FinNFe: orDefault(d.Purpose, 1), IndFinal: indFinal,
 			IndPres: presence, ProcEmi: 0, VerProc: "notalivre"},
 		Emit: nfe.Emit{CNPJ: issuer.CNPJ, XNome: clean(issuer.Name, 60), XFant: clean(issuer.TradeName, 60),
