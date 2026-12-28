@@ -99,8 +99,26 @@ Espere o serviço `postgres_notalivre_postgres` ficar `running` (healthy).
 3. Environment variables → **Load variables from .env file** → o `notalivre.env` preenchido
 4. **Deploy the stack**
 
-O `migrate` cria as tabelas e termina (fica `complete`). A API e o worker sobem em seguida.
-Se a API subir antes do migrate terminar e cair, o Swarm a reinicia sozinho.
+O `migrate` **não roda sozinho**: o serviço `notalivre_migrate` nasce com 0 réplicas, e
+nenhum deploy ou atualização da stack mexe no banco. No primeiro deploy, crie as tabelas de
+uma das duas formas abaixo. Até lá, a API sobe mas não funciona.
+
+**Rodar as migrations** (sempre que você decidir, nunca automático):
+
+- Portainer → **Services** → `notalivre_migrate` → **Scale** → `1`. Acompanhe os
+  **Logs** até aparecer `migrations concluídas` (a tarefa fica `complete`). Depois
+  **Scale** → `0`.
+- Ou, no manager do Swarm:
+
+  ```bash
+  docker service scale notalivre_migrate=1
+  docker service logs -f notalivre_migrate   # espere "migrations concluídas"
+  docker service scale notalivre_migrate=0
+  ```
+
+Voltar para 0 importa: com a réplica em 1 e a tarefa já `complete`, um novo `scale=1` não
+faz nada. Se a migration falhar, ela **não é tentada de novo**: a transação é desfeita, o
+erro fica nos logs e o banco continua como estava.
 
 **Para criar as tabelas à mão** (DataGrip, psql) antes do primeiro deploy, rode o
 [docs/sql/migrations.sql](sql/migrations.sql) conectado **como o usuário `notalivre`**, no banco
@@ -113,8 +131,8 @@ SELECT count(*) FROM schema_migrations;  -- uma linha por arquivo de migration
 SELECT tablename, tableowner FROM pg_tables WHERE schemaname = 'public' ORDER BY 1;
 ```
 
-Nas atualizações, deixe o `migrate` da stack aplicar o que for novo: o arquivo é para banco
-vazio.
+Nas atualizações, use o `migrate` da stack (acima) para aplicar o que for novo: o arquivo é
+para banco vazio.
 
 Confira:
 
@@ -165,8 +183,14 @@ Os exemplos completos estão no README e em `/docs`.
 2. Portainer → Stacks → `notalivre` → **Update the stack** → marque **Re-pull image and
    redeploy**.
 
-O `migrate` roda de novo (só aplica o que falta) e a API troca sem parar: a nova sobe e
-passa no healthcheck antes da antiga cair (`start-first`).
+A API troca sem parar: a nova sobe e passa no healthcheck antes da antiga cair
+(`start-first`). **O banco não é tocado.**
+
+Se a versão nova trouxer migration (um `.sql` novo em `internal/modules/*/.../migrations/`),
+faça um backup e então rode o `migrate` como em [3. O emissor](#3-o-emissor--notalivre),
+logo depois do update: até lá, o que depende da tabela ou coluna nova falha. O `migrate` só
+aplica os arquivos que ainda não estão em `schema_migrations`. Os já aplicados não rodam de
+novo.
 
 **Voltar a uma versão anterior:** defina `IMAGE_TAG` com o SHA da versão boa (o que o
 `make publish` imprimiu, ex.: `a68e70e`) e atualize a stack. Migrations não voltam: se a

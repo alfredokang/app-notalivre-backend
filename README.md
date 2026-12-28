@@ -109,8 +109,9 @@ A mesma imagem roda tudo; o comando escolhe o papel:
   de cancelamento conta horas desde a emissão.
 - **Docker Swarm com Portainer:** as stacks prontas (banco, emissor e backup) e o passo a
   passo estão em [docs/03-deploy-swarm.md](docs/03-deploy-swarm.md).
-- **Fixe a versão da imagem** (`alfredokang/notalivre:<versão>`) em vez de `latest`, e rode
-  o `migrate` a cada atualização.
+- **Fixe a versão da imagem** (`alfredokang/notalivre:<versão>`) em vez de `latest`. O
+  `migrate` nunca roda sozinho na stack: rode-o você, depois de um backup, quando a versão
+  nova trouxer migration.
 
 ## Primeiros passos
 

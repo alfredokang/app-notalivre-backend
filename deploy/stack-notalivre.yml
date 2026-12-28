@@ -117,14 +117,17 @@ services:
     networks:
       - network_public
     deploy:
-      # Roda uma vez a cada deploy e termina. "on-failure" e não "any": com "any" o Swarm
-      # repetiria a migration para sempre depois do sucesso. Uma réplica só: o comando não
-      # tem lock, e duas instâncias aplicariam a mesma migration em paralelo.
-      replicas: 1
+      # NUNCA roda sozinho: com 0 réplicas, criar ou atualizar a stack não mexe no banco.
+      # Para aplicar as migrations, escale para 1 (Portainer → Services → notalivre_migrate
+      # → Scale, ou `docker service scale notalivre_migrate=1`), espere "migrations
+      # concluídas" nos logs e volte para 0. Passo a passo: docs/03-deploy-swarm.md.
+      # Nunca mais de 1: o comando não tem lock, e duas instâncias aplicariam a mesma
+      # migration em paralelo.
+      replicas: 0
       restart_policy:
-        condition: on-failure
-        delay: 10s
-        max_attempts: 5
+        # "none": uma migration que falha para e espera você olhar os logs, em vez de ser
+        # tentada de novo sem ninguém ver.
+        condition: none
 
 networks:
   network_public:
